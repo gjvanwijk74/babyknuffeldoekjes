@@ -1,7 +1,9 @@
 {
   "buiten": [
     {
-      "id": "bessen", "naam": "Bessen", "bevestigd": true,
+      "id": "bessen",
+      "naam": "Bessen",
+      "bevestigd": true,
       "info": "Bamboe badstof: 40% viscose uit bamboe, 40% katoen, 20% polyester.",
       "stof": "Bamboe badstof, bessenkleurig",
       "gevoel": "Heel zacht, licht en pluizig, met de lusjes van badstof. Niet rekbaar.",
@@ -10,14 +12,64 @@
       "keurmerk": "De leverancier vermeldt voor deze stof OEKO-TEX Standard 100, productklasse 1 (certificaat 1909104, Centexbel). Dat gaat over de stof, niet over het hele doekje.",
       "wassen": "Stof wassen op 30 °C. Niet bleken, niet strijken, niet chemisch reinigen."
     },
-    { "id": "roest", "naam": "Roestbruin", "bevestigd": true, "info": "Zachte badstof in warm roestbruin.", "stof": "Badstof, roestbruin", "gevoel": "Zacht en pluizig, met de lusjes van badstof." },
-    { "id": "bruin", "naam": "Kastanjebruin", "bevestigd": true, "info": "Zachte badstof in diep kastanjebruin.", "stof": "Badstof, kastanjebruin", "gevoel": "Zacht en pluizig, met de lusjes van badstof." }
+    {
+      "id": "roest",
+      "naam": "Roestbruin",
+      "bevestigd": true,
+      "info": "Zachte badstof in warm roestbruin.",
+      "stof": "Badstof, roestbruin",
+      "gevoel": "Zacht en pluizig, met de lusjes van badstof."
+    },
+    {
+      "id": "bruin",
+      "naam": "Kastanjebruin",
+      "bevestigd": true,
+      "info": "Zachte badstof in diep kastanjebruin.",
+      "stof": "Badstof, kastanjebruin",
+      "gevoel": "Zacht en pluizig, met de lusjes van badstof."
+    }
   ],
   "binnen": [
-    { "id": "vossen", "naam": "Vosjes", "bevestigd": true, "info": "Zachte stof van 100% katoen, met bruine vosjes op lichtgeel.", "stof": "Katoen met vossenprint", "gevoel": "Glad en zacht, met bruine vosjes op een lichtgele ondergrond.", "samenstelling": "100% katoen" },
-    { "id": "strand", "naam": "Strand", "bevestigd": true, "info": "Een strandprint met flamingo's, meeuwen en strandballen op wit.", "stof": "Stof met strandprint", "gevoel": "Glad, met flamingo's, meeuwen en strandballen op een witte ondergrond." },
-    { "id": "bos", "naam": "Bos", "bevestigd": false, "info": "Bosprint op groen.", "stof": "Stof met bosprint" },
-    { "id": "sterren", "naam": "Sterren", "bevestigd": false, "info": "Sterren op okergeel.", "stof": "Stof met sterrenprint" },
-    { "id": "flamingo", "naam": "Flamingo", "bevestigd": false, "info": "Flamingo's op roze.", "stof": "Stof met flamingoprint" }
+    {
+      "id": "vossen",
+      "naam": "Vosjes",
+      "bevestigd": true,
+      "info": "Zachte stof van 100% katoen, met bruine vosjes op lichtgeel.",
+      "stof": "Katoen met vossenprint",
+      "gevoel": "Glad en zacht, met bruine vosjes op een lichtgele ondergrond.",
+      "samenstelling": "100% katoen"
+    },
+    {
+      "id": "strand",
+      "naam": "Strand",
+      "bevestigd": true,
+      "info": "Een strandprint met flamingo's, meeuwen en strandballen op wit.",
+      "stof": "Stof met strandprint",
+      "gevoel": "Glad, met flamingo's, meeuwen en strandballen op een witte ondergrond."
+    },
+    {
+      "id": "bos",
+      "naam": "Bos",
+      "bevestigd": true,
+      "info": "Berken en dennen op zacht groen.",
+      "stof": "Stof met bosprint",
+      "gevoel": "Glad, met berken en dennen op een zachtgroene ondergrond."
+    },
+    {
+      "id": "sterren",
+      "naam": "Sterren",
+      "bevestigd": true,
+      "info": "Lichte sterren op okergeel.",
+      "stof": "Stof met sterrenprint",
+      "gevoel": "Glad, met lichte sterren op een okergele ondergrond."
+    },
+    {
+      "id": "flamingo",
+      "naam": "Flamingo",
+      "bevestigd": true,
+      "info": "Flamingo's op zachtroze.",
+      "stof": "Stof met flamingoprint",
+      "gevoel": "Glad, met flamingo's op een zachtroze ondergrond."
+    }
   ]
 }

@@ -1,14 +1,22 @@
 ---
 titel: Over mij
-omschrijving: Babyknuffeldoekjes worden met de hand gemaakt, thuis in Flevoland en in kleine aantallen.
+omschrijving: "Het verhaal achter Baby Knuffeldoekjes: van oma's Pfaff naaimachine naar handgemaakte kraamcadeaus uit Flevoland."
 ---
 
-Ik maak de doekjes van Babyknuffeldoekjes zelf, thuis in Flevoland. Het zijn cadeaus voor pasgeboren baby's, en daarom begint elk doekje bij de stof.
+Ik ben D. Naafs en ik maak de doekjes van Baby Knuffeldoekjes zelf, thuis in Flevoland.
 
-## Hoe ik werk
+## Oma's naaimachine
 
-Ik werk in kleine aantallen en maak een doekje pas als jij het voorstel goed vindt. De buitenkant is van zachte badstof, de binnenkant van een gladde stof met een print. De ogen en de neus borduur ik.
+Ooit schonk mijn oma haar Pfaff naaimachine aan mij. Ik ben toen op naailes gegaan, omdat ik een leuke hobby zocht naast mijn intensieve voltijdbaan. Ik begon met kleren voor mezelf.
 
-## Op maat
+In mijn vriendenkring werden steeds meer kinderen geboren. Zo kwam ik op het idee om zelf een babydoekje te maken. Dat viel in goede aarde, en van het een kwam het ander.
 
-Zoek je een andere kleur of print? Schrijf op wat je in gedachten hebt, dan denk ik mee. [Vraag een doekje op maat aan](/knuffeldoekje-op-maat/).
+## Van stof tot laatste naad
+
+Eerst kies ik de stoffen bij elkaar: een zachte badstof voor de buitenkant en een print voor de binnenkant. Ik knip alle delen uit en borduur de ogen en de neus. Daarna zet ik de kop in elkaar en naai ik de twee lagen van het doekje op elkaar. Tot slot loop ik alle naden na.
+
+## Waar ik op let
+
+Kwaliteit staat voorop. Ik kies stoffen die zacht aanvoelen en stevig genoeg zijn om vaak te wassen. Bij elk doekje lees je wat ik over de stof weet. Is je kindje ergens gevoelig voor? Zet het in je aanvraag, dan kijken we samen welke stof past.
+
+[Stel je eigen doekje samen](/knuffeldoekje-op-maat/) of [bekijk de doekjes](/doekjes/).

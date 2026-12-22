@@ -1,9 +1,9 @@
 ---
 // Verstuurt naar de worker (/api/formulier/). Werkt ook zonder JavaScript.
-interface Props { soort: 'doekje' | 'op-maat' | 'contact'; knop: string; bedankt: string }
-const { soort, knop, bedankt } = Astro.props;
+interface Props { soort: 'doekje' | 'op-maat' | 'contact'; knop: string; bedankt: string; breed?: boolean }
+const { soort, knop, bedankt, breed = false } = Astro.props;
 ---
-<form class="formulier" method="post" action="/api/formulier/" data-bedankt={bedankt}>
+<form class:list={['formulier', { breed }]} method="post" action="/api/formulier/" data-bedankt={bedankt}>
 <input type="hidden" name="soort" value={soort}>
 <p class="hp" aria-hidden="true"><label>Laat dit veld leeg <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <slot />

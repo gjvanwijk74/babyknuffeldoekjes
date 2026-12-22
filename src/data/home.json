@@ -1,9 +1,9 @@
 {
-  "titel": "Babyknuffeldoekjes: handgemaakt in Flevoland",
+  "titel": "Baby Knuffeldoekjes: handgemaakt in Flevoland",
   "omschrijving": "Handgemaakte knuffeldoekjes met een berenkop of vossenkop, in kleine aantallen genaaid in Flevoland. Kies een doekje of stel er zelf een samen.",
   "strook": {
     "tekst": "Elk doekje wordt op aanvraag gemaakt.",
-    "link": "Vraag een voorstel aan"
+    "link": "Stel je doekje samen"
   },
   "slides": [
     {
@@ -33,8 +33,8 @@
       "kleur": "#CBD0C2",
       "kop": "Jouw kleur, jouw print",
       "tekst": "Kies zelf de buitenkant en de print. Het doekje wordt speciaal voor jou genaaid.",
-      "knop": "Kies je stoffen",
-      "link": "/stoffen/"
+      "knop": "Stel je doekje samen",
+      "link": "/knuffeldoekje-op-maat/"
     }
   ],
   "h1": "Babyknuffeldoekjes, met de hand gemaakt in Flevoland",
@@ -42,26 +42,39 @@
   "collectie": "Berendoekjes en vossendoekjes",
   "opMaat": {
     "kop": "Een kraamcadeau op maat",
-    "tekst": "Een kleur die in de babykamer past, of een print die bij het geboortekaartje hoort. Laat weten wat je zoekt, dan krijg je per mail een voorstel met prijs en maaktijd. Pas na je akkoord wordt het doekje genaaid."
+    "tekst": "Kies een beer of een vos, een kleur die in de babykamer past en een print. Je ziet meteen hoe het wordt. Daarna krijg je per mail een voorstel, en pas na je akkoord wordt het doekje genaaid.",
+    "knop": "Stel je doekje samen"
   },
   "maakster": {
-    "kop": "Thuis genaaid, stuk voor stuk",
-    "tekst": "Ik maak de doekjes zelf, thuis in Flevoland. In kleine aantallen, met zachte stoffen en veel aandacht voor de afwerking."
+    "kop": "Het begon met oma's naaimachine",
+    "tekst": "Mijn oma gaf me haar Pfaff, ik ging op naailes en maakte een babydoekje voor vrienden die een kindje kregen. Nu maak ik ze thuis in Flevoland, stuk voor stuk."
   },
   "tips": "Goed om te weten",
   "vragenKop": "Veelgestelde vragen",
   "vragen": [
     {
       "vraag": "Hoe bestel ik een doekje?",
-      "antwoord": "Alle doekjes worden op aanvraag gemaakt. Vul het formulier in bij het doekje dat je mooi vindt. Je krijgt per mail een voorstel met prijs, maaktijd en verzendkosten."
+      "antwoord": "Alle doekjes worden op aanvraag gemaakt. Vul het formulier in bij het doekje dat je mooi vindt, of stel er zelf een samen. Je krijgt per mail een voorstel met de prijs en de verzendkosten."
+    },
+    {
+      "vraag": "Hoe lang duurt het?",
+      "antwoord": "Reken op 1 tot 2 weken nadat je akkoord hebt gegeven. Heb je het op een vaste datum nodig? Zet die in je aanvraag."
+    },
+    {
+      "vraag": "Wat kost een doekje op maat?",
+      "antwoord": "Een doekje op maat kost vanaf € 15, exclusief verzendkosten. De precieze prijs staat in je voorstel."
     },
     {
       "vraag": "Zit ik vast aan mijn aanvraag?",
       "antwoord": "Nee. Een aanvraag is vrijblijvend. Pas als jij akkoord geeft op het voorstel, wordt het doekje genaaid."
     },
     {
-      "vraag": "Kan ik een andere kleur of print kiezen?",
-      "antwoord": "Ja. Zet je wensen in het formulier of stel zelf een combinatie samen met de stoffenkiezer."
+      "vraag": "Kan het als cadeau naar de ouders?",
+      "antwoord": "Ja, het pakje kan rechtstreeks naar de ouders. Een kaartje met jouw tekst kan erbij."
+    },
+    {
+      "vraag": "Waar wordt bezorgd?",
+      "antwoord": "Op dit moment alleen in Nederland."
     },
     {
       "vraag": "Kan er een naam op het doekje?",

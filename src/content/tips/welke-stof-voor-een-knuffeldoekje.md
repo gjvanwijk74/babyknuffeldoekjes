@@ -1,16 +1,25 @@
 ---
 titel: Welke stof is geschikt voor een knuffeldoekje?
-omschrijving: "[1 of 2 zinnen: het korte antwoord]"
+omschrijving: "Zacht, wasbaar en stevig: waar je op let bij de stof van een knuffeldoekje, en wat een keurmerk wel en niet zegt."
 stof: vossen
-concept: true
 ---
 
-[Kort antwoord in 2 of 3 zinnen]
+Een goede stof voor een knuffeldoekje is zacht, kan vaak in de was en laat niet snel los bij de naden. Badstof en katoen zijn daarvoor een logische combinatie.
 
-## Badstof, katoen of mousseline
+## Badstof: zacht en pluizig
 
-[Tekst: hoe voelen ze, hoe drogen ze, waarvoor gebruik jij ze]
+Badstof heeft kleine lusjes. Daardoor voelt de stof zacht en pluizig aan en neemt hij vocht goed op. Handig bij een baby die graag sabbelt of een mondje melk teruggeeft.
 
-## Wat een keurmerk op een stof zegt
+## Katoen: glad en licht
 
-[Tekst: welke stoffen hebben een certificaat, en dat dit over de stof gaat en niet over het hele doekje]
+Een geweven katoen is gladder en dunner. Met badstof aan de ene kant en katoen aan de andere kant heeft een doekje twee kanten die anders aanvoelen.
+
+## Let op de afwerking
+
+Geborduurde ogen en een geborduurde neus zitten vast in de stof. Knopen en kralen kunnen loslaten en horen niet op een doekje voor een baby.
+
+## Wat een keurmerk zegt
+
+OEKO-TEX Standard 100 is een test op schadelijke stoffen in textiel. Productklasse 1 is bedoeld voor baby's en peuters. Het keurmerk zegt iets over de geteste stof, niet automatisch over het hele product.
+
+Benieuwd welke stoffen ik gebruik? Bekijk de pagina [stoffen en materialen](/stoffen/).

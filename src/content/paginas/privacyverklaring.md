@@ -1,9 +1,9 @@
 ---
 titel: Privacyverklaring
-omschrijving: Welke gegevens Babyknuffeldoekjes via de website ontvangt, waarvoor die worden gebruikt en welke rechten je hebt.
+omschrijving: Welke gegevens Baby Knuffeldoekjes via de website ontvangt, waarvoor die worden gebruikt en welke rechten je hebt.
 ---
 
-Babyknuffeldoekjes is verantwoordelijk voor de gegevens die je via deze website stuurt. Vragen stel je via het [contactformulier](/contact/).
+Baby Knuffeldoekjes (D. Naafs) is verantwoordelijk voor de gegevens die je via deze website stuurt. Vragen stel je via het [contactformulier](/contact/).
 
 ## Welke gegevens
 

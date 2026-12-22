@@ -144,6 +144,9 @@ summary{cursor:pointer}
 .formulier label,.formulier legend{display:block;margin-bottom:6px;padding:0}
 .formulier input:not([type=radio]),.formulier textarea,.formulier select{width:100%;min-height:48px;padding:11px 13px;border:1px solid #8C7B72;border-radius:0;background:#fff;color:inherit;font:400 16px/1.4 Lato,sans-serif}
 .formulier textarea{min-height:120px}
+.formulier.breed{max-width:1240px}
+.formulier.breed>:not(.samen,.hp){width:100%;max-width:592px;margin-inline:auto}
+.formulier.breed>.knop{width:auto;justify-self:center}
 .formulier fieldset{margin:0;padding:0;border:0}
 .formulier .keuzes{display:flex;flex-wrap:wrap;gap:10px 24px}
 .formulier .keuzes label{display:flex;align-items:center;gap:8px;margin:0;min-height:44px}

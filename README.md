@@ -32,6 +32,12 @@ Alle doekjes zijn op aanvraag. Elk doekje heeft een eigen formulier; er is geen 
 
 Materialen staan per stof in `src/data/stoffen.json`. Vul alleen in wat op papier staat. Ontbreekt de samenstelling of het wasadvies, dan nodigt de site uit om ernaar te vragen. Een stof met `"bevestigd": false` is niet te kiezen.
 
+## Samensteller
+
+`src/components/Samensteller.astro` tekent het doekje op `/knuffeldoekje-op-maat/`. Een nieuwe stof toevoegen: foto in `src/assets/stoffen/`, regel in `src/data/stoffen.json`. Een grotere versie van de foto heet `<id>-groot.webp`.
+
+WhatsApp verschijnt op de site zodra het nummer in `src/data/site.json` staat.
+
 ## Livegang
 
 1. Beide domeinen in Cloudflare, daarna `routes` aanzetten in `wrangler.jsonc`.

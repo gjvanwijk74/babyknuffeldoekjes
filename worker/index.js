@@ -8,7 +8,7 @@ const regel = (v, n) => clip(v, n).replace(/\s+/g, ' ');
 
 const SOORTEN = {
   doekje: { titel: 'Aanvraag doekje', velden: [['Doekje', 'doekje', true], ['Aantal', 'aantal'], ['Nodig op', 'wanneer']] },
-  'op-maat': { titel: 'Aanvraag op maat', velden: [['Bestaand doekje', 'doekje'], ['Kop', 'kop'], ['Buitenkant', 'buiten'], ['Binnenkant', 'binnen'], ['Nodig op', 'wanneer']] },
+  'op-maat': { titel: 'Aanvraag op maat', velden: [['Kop', 'kop'], ['Buitenkant', 'buiten'], ['Binnenkant', 'binnen'], ['Aantal', 'aantal'], ['Nodig op', 'wanneer']] },
   contact: { titel: 'Bericht', velden: [], bericht: true },
 };
 

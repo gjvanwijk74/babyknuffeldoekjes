@@ -5,7 +5,7 @@ import Kruimel from '../../components/Kruimel.astro';
 import ProductKaart from '../../components/ProductKaart.astro';
 const producten = (await getCollection('producten')).sort((a, b) => a.data.volgorde - b.data.volgorde);
 ---
-<Basis titel="Knuffeldoekjes" omschrijving="Alle handgemaakte knuffeldoekjes van Babyknuffeldoekjes: berendoekjes en vossendoekjes, in kleine aantallen genaaid in Flevoland.">
+<Basis titel="Knuffeldoekjes" omschrijving="Alle handgemaakte knuffeldoekjes van Baby Knuffeldoekjes: berendoekjes en vossendoekjes, in kleine aantallen genaaid in Flevoland.">
 <Kruimel pad={[{ naam: 'Alle doekjes', url: '/doekjes/' }]} />
 <header class="kop"><h1>Knuffeldoekjes</h1><p>Alle doekjes worden op aanvraag gemaakt. Staat jouw kleur of print er niet bij? <a href="/knuffeldoekje-op-maat/">Vraag een doekje op maat aan</a>.</p></header>
 <div class="raster" style="padding-bottom:48px">{producten.map((p) => <ProductKaart product={p} />)}</div>

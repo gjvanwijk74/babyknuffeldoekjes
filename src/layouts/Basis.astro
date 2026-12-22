@@ -46,15 +46,15 @@ const json = (x: object) => JSON.stringify(x).replace(/</g, '\\u003c');
 <a class="naar-inhoud" href="#inhoud">Naar de inhoud</a>
 <p class="strook">{home.strook.tekst} <a href="/knuffeldoekje-op-maat/">{home.strook.link}</a></p>
 <header class="top">
-<Logo label="Babyknuffeldoekjes, home" />
+<Logo label="Baby Knuffeldoekjes, home" />
 <nav class="menu" aria-label="Hoofdmenu">{menu.map(([url, naam]) => <a href={url} class:list={{ op: naam === 'Op maat' }} aria-current={pad === url ? 'page' : undefined}>{naam}</a>)}</nav>
 </header>
 <main id="inhoud"><slot /></main>
 <p class="plus">{home.pluspunten.map((p) => <span>{p}</span>)}</p>
 <footer class="voet"><div>
-<div><Logo label="Babyknuffeldoekjes, home" /><p style="margin-top:18px;max-width:34ch">Handgemaakte knuffeldoekjes uit Flevoland.{site.kvk && <><br>KVK {site.kvk}</>}{site.email && <><br><a href={`mailto:${site.email}`}>{site.email}</a></>}</p></div>
-<div><h3>Service</h3><ul><li><a href="/zo-werkt-het/">Zo werkt het</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacyverklaring/">Privacyverklaring</a></li></ul></div>
-<div><h3>Babyknuffeldoekjes</h3><ul>{menu.map(([url, naam]) => <li><a href={url}>{naam}</a></li>)}</ul></div>
+<div><Logo label="Baby Knuffeldoekjes, home" /><p style="margin-top:18px;max-width:34ch">Handgemaakte knuffeldoekjes uit Flevoland.{site.kvk && <><br>KVK {site.kvk}</>}{site.whatsapp && <><br><a href={`https://wa.me/${site.whatsapp.replace(/\D/g, "")}`}>WhatsApp</a></>}{site.email && <><br><a href={`mailto:${site.email}`}>{site.email}</a></>}</p></div>
+<div><h3>Service</h3><ul><li><a href="/zo-werkt-het/">Zo werkt het</a></li><li><a href="/contact/">Contact</a></li><li><a href="/voorwaarden/">Voorwaarden</a></li><li><a href="/privacyverklaring/">Privacyverklaring</a></li></ul></div>
+<div><h3>Baby Knuffeldoekjes</h3><ul>{menu.map(([url, naam]) => <li><a href={url}>{naam}</a></li>)}</ul></div>
 </div></footer>
 </body>
 </html>

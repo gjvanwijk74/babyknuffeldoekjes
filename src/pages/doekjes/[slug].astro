@@ -32,17 +32,17 @@ const ld = d.prijs !== null && {
 <p class="prijs">{d.prijs !== null ? euro(d.prijs) : 'Prijs op aanvraag'}</p>
 <div class="body"><Content />{d.afmeting && <p>Afmeting: {d.afmeting}</p>}</div>
 <a class="knop" href="#aanvragen">Vraag dit doekje aan</a>
-<p style="margin-top:14px">Vrijblijvend. <a href="#materialen">Lees eerst over de materialen</a>.</p>
+<p style="margin-top:14px">Vrijblijvend, 1 tot 2 weken levertijd. <a href="#materialen">Lees eerst over de materialen</a>.</p>
 </div></div>
 <section class="materialen" id="materialen">
 <h2>Materialen</h2>
 <div class="stoflijst"><Materiaal deel="Buitenkant" id={d.buiten} stof={buiten} /><Materiaal deel="Binnenkant" id={d.binnen} stof={binnen} /></div>
-<div class="maak"><h3>Kop en afwerking</h3><dl><div><dt>Kop</dt><dd>{d.kop}</dd></div><div><dt>Gezicht</dt><dd>{d.gezicht}</dd></div><div><dt>Gemaakt</dt><dd>Met de hand genaaid, thuis in Flevoland</dd></div></dl>
+<div class="maak"><h3>Kop en afwerking</h3><dl><div><dt>Kop</dt><dd>{d.kop}</dd></div><div><dt>Gezicht</dt><dd>{d.gezicht}</dd></div><div><dt>Gemaakt</dt><dd>Met de hand genaaid, thuis in Flevoland</dd></div><div><dt>Gebruik</dt><dd>Om te knuffelen als je erbij bent. Leg het doekje niet in bed bij een slapende baby.</dd></div></dl>
 <p style="margin-top:14px">Wil je meer weten over badstof, viscose uit bamboe en keurmerken? Dat staat op de pagina <a href="/stoffen/">Stoffen en materialen</a>.</p></div>
 </section>
 <section class="aanvraag" id="aanvragen">
 <h2>Vraag dit doekje aan</h2>
-<p>Je krijgt per mail een voorstel met prijs, maaktijd en verzendkosten. Pas na je akkoord wordt het doekje genaaid.</p>
+<p>Je krijgt per mail een voorstel met de prijs en de verzendkosten. Reken op 1 tot 2 weken levertijd na je akkoord. Pas na je akkoord wordt het doekje genaaid.</p>
 <Formulier soort="doekje" knop="Verstuur je aanvraag" bedankt="Bedankt, je aanvraag is verstuurd. Je krijgt per mail een voorstel.">
 <input type="hidden" name="doekje" value={d.naam}>
 <div><label for="d-aantal">Aantal</label><input id="d-aantal" name="aantal" type="number" min="1" max="50" value="1" required></div>

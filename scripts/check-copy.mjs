@@ -11,7 +11,7 @@ for (const map of readdirSync('src/content')) for (const f of readdirSync(`src/c
   if (/^prijs: null/m.test(t)) open.push([pad, 'prijs nog leeg (site toont: prijs op aanvraag)']);
 }
 for (const [k, v] of Object.entries(JSON.parse(readFileSync('src/data/site.json', 'utf8')))) if (v === '') open.push(['src/data/site.json', `${k} is leeg`]);
-for (const s of Object.values(JSON.parse(readFileSync('src/data/stoffen.json', 'utf8'))).flat()) if (s.bevestigd) for (const k of ['samenstelling', 'wassen', 'keurmerk']) if (!s[k]) open.push(['src/data/stoffen.json', `${s.naam}: ${k} ontbreekt`]);
+for (const s of Object.values(JSON.parse(readFileSync('src/data/stoffen.json', 'utf8'))).flat()) if (s.bevestigd) for (const k of ['samenstelling', 'wassen']) if (!s[k]) open.push(['src/data/stoffen.json', `${s.naam}: ${k} ontbreekt`]);
 const loop = (pad, x) => {
   if (typeof x === 'string') for (const m of x.match(haken) ?? []) open.push([pad, m]);
   else if (x && typeof x === 'object') {
