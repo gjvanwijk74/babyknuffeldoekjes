@@ -1,20 +1,24 @@
 ---
 naam: Berendoekje, kastanjebruin
 soort: berendoekjes
-kort: "[print aan de binnenkant]"
-omschrijving: Handgemaakt berendoekje van kastanjebruine badstof met een print aan de binnenkant. In kleine aantallen genaaid in Flevoland.
+kort: Met dierenprint aan de binnenkant
+omschrijving: Handgemaakt berendoekje van kastanjebruine badstof met een dierenprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
 volgorde: 3
+# prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs op aanvraag".
 prijs: null
-voorraad: 0
-afmeting: "[afmeting]"
-buitenkant: "Badstof, kastanjebruin. [samenstelling]"
-binnenkant: "[print en samenstelling]"
-wassen: "[wasadvies]"
+# afmeting invullen zodra bekend, bijvoorbeeld: "30 x 30 cm"
+afmeting: ""
+buiten: bruin
+binnenAnders:
+  stof: Stof met dierenprint
+  gevoel: Glad, met dieren op een witte ondergrond.
+kop: Gevulde berenkop met ronde oren, van dezelfde badstof als het doekje
+gezicht: Ogen en neus zijn geborduurd. Er zitten geen losse knopen of kralen op.
 beelden:
   - bestand: ../../assets/doekjes/beer-bruin.webp
     alt: Kastanjebruin berendoekje, ingerold
 ---
 
-Een berenkop om vast te houden en een zacht doekje eraan, van kastanjebruine badstof.
+Een berenkop om vast te houden en een zacht doekje eraan. De buitenkant is badstof in diep kastanjebruin, de binnenkant heeft een lichte dierenprint.
 
-[Vul aan: voor wie is dit doekje, wat maakt het bijzonder, hoe is het afgewerkt]
+Elke beer wordt met de hand gemaakt, dus geen twee zijn helemaal gelijk.

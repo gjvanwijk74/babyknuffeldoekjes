@@ -1,8 +1,8 @@
 ---
 titel: Vossendoekjes
-omschrijving: Handgemaakte vossendoekjes van roestbruine badstof, met een print aan de binnenkant. In kleine aantallen genaaid in Flevoland.
+omschrijving: Handgemaakte vossendoekjes van roestbruine badstof, met een vossenprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
 ---
 
-Vossendoekjes hebben een vossenkop met een lichte snuit en een doekje van roestbruine badstof.
+Een vossendoekje heeft een gevulde vossenkop met rechtopstaande oren en een lichte snuit. Het doekje is van badstof, met een gladde stof met print aan de binnenkant. De ogen en de neus zijn geborduurd.
 
-[Vul aan: 2 of 3 zinnen over de vossen]
+Liever een andere print? [Vraag een doekje op maat aan](/knuffeldoekje-op-maat/).

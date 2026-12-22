@@ -1,10 +1,9 @@
 {
-  "live": false,
+  "live": true,
   "naam": "Babyknuffeldoekjes",
-  "email": "[e-mailadres]",
-  "kvk": "[KVK-nummer]",
-  "btw": "[btw-nummer]",
-  "bedrijfsnaam": "[bedrijfsnaam]",
-  "adres": "[vestigingsadres]",
-  "maakster": "[naam]"
+  "email": "",
+  "bedrijfsnaam": "",
+  "adres": "",
+  "kvk": "",
+  "btw": ""
 }

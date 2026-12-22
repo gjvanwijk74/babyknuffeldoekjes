@@ -3,22 +3,22 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Basis from '../layouts/Basis.astro';
 import Kruimel from '../components/Kruimel.astro';
 import Formulier from '../components/Formulier.astro';
-import stoffen from '../data/stoffen.json';
+import data from '../data/stoffen.json';
 const p = (await getEntry('paginas', 'op-maat'))!;
 const { Content } = await render(p);
+const stoffen = { buiten: data.buiten.filter((s) => s.bevestigd), binnen: data.binnen.filter((s) => s.bevestigd) };
 const producten = await getCollection('producten');
 ---
 <Basis titel={p.data.titel} omschrijving={p.data.omschrijving}>
 <Kruimel pad={[{ naam: 'Op maat', url: '/knuffeldoekje-op-maat/' }]} />
 <header class="kop"><h1>{p.data.titel}</h1><Content /><p>Eerst de stoffen naast elkaar zien? <a href="/stoffen/">Gebruik de stoffenkiezer</a>.</p></header>
-<Formulier soort="op-maat" knop="Vraag een voorstel aan" bedankt="Bedankt, je aanvraag is verstuurd.">
+<Formulier soort="op-maat" knop="Vraag een voorstel aan" bedankt="Bedankt, je aanvraag is verstuurd. Je krijgt per mail een voorstel.">
 <div><label for="m-doekje">Uitgaan van een bestaand doekje?</label><select id="m-doekje" name="doekje"><option value="">Nee, helemaal eigen keuze</option>{producten.map((x) => <option value={x.id}>{x.data.naam}</option>)}</select></div>
 <fieldset><legend>Welke kop?</legend><div class="keuzes">{['Beer', 'Vos', 'Weet ik nog niet'].map((k) => <label><input type="radio" name="kop" value={k} checked={k === 'Weet ik nog niet'}>{k}</label>)}</div></fieldset>
 <div><label for="m-buiten">Buitenkant</label><select id="m-buiten" name="buiten"><option value="">Nog geen keuze</option>{stoffen.buiten.map((s) => <option value={s.id}>{s.naam}</option>)}</select></div>
 <div><label for="m-binnen">Binnenkant</label><select id="m-binnen" name="binnen"><option value="">Nog geen keuze</option>{stoffen.binnen.map((s) => <option value={s.id}>{s.naam}</option>)}</select></div>
-<div><label for="m-kind">Naam op het doekje (niet verplicht)</label><input id="m-kind" name="naamOpDoekje" maxlength="40"></div>
 <div><label for="m-datum">Wanneer heb je het nodig? (niet verplicht)</label><input id="m-datum" name="wanneer" maxlength="80"></div>
-<div><label for="m-bericht">Je wensen (niet verplicht)</label><textarea id="m-bericht" name="bericht" maxlength="3000"></textarea></div>
+<div><label for="m-bericht">Je wensen, zoals een naam of een andere print (niet verplicht)</label><textarea id="m-bericht" name="bericht" maxlength="3000"></textarea></div>
 <div><label for="m-naam">Je naam</label><input id="m-naam" name="naam" autocomplete="name" required maxlength="120"></div>
 <div><label for="m-email">Je e-mailadres</label><input id="m-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
 </Formulier>

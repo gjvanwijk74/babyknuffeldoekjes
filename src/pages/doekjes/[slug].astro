@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Basis from '../../layouts/Basis.astro';
 import Kruimel from '../../components/Kruimel.astro';
+import Formulier from '../../components/Formulier.astro';
+import Materiaal from '../../components/Materiaal.astro';
+import stoffen from '../../data/stoffen.json';
 import { euro } from '../../data/beelden';
 export async function getStaticPaths() {
   return (await getCollection('producten')).map((p) => ({ params: { slug: p.id }, props: { p } }));
@@ -10,39 +13,43 @@ export async function getStaticPaths() {
 const { p } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
-const teKoop = d.prijs !== null && d.voorraad > 0;
 const soortNaam = d.soort === 'berendoekjes' ? 'Berendoekjes' : 'Vossendoekjes';
-const ld = {
+const buiten = stoffen.buiten.find((s) => s.id === d.buiten);
+const binnen = d.binnenAnders ?? stoffen.binnen.find((s) => s.id === d.binnen);
+if (!buiten || !binnen) throw new Error(`Onbekende stof bij ${p.id}`);
+const ld = d.prijs !== null && {
   '@context': 'https://schema.org', '@type': 'Product', name: d.naam, description: d.omschrijving,
   image: d.beelden.map((b) => new URL(b.bestand.src, Astro.site).href),
-  offers: d.prijs !== null ? { '@type': 'Offer', price: d.prijs.toFixed(2), priceCurrency: 'EUR', availability: `https://schema.org/${teKoop ? 'InStock' : 'OutOfStock'}`, url: new URL(`/doekjes/${p.id}/`, Astro.site).href } : undefined,
+  offers: { '@type': 'Offer', price: d.prijs.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/MadeToOrder', url: new URL(`/doekjes/${p.id}/`, Astro.site).href },
 };
-const kenmerken = [['Afmeting', d.afmeting], ['Buitenkant', d.buitenkant], ['Binnenkant', d.binnenkant], ['Wassen', d.wassen]];
 ---
-<Basis titel={d.naam} omschrijving={d.omschrijving} ld={d.prijs !== null ? ld : undefined}>
+<Basis titel={d.naam} omschrijving={d.omschrijving} ld={ld || undefined}>
 <Kruimel pad={[{ naam: soortNaam, url: `/${d.soort}/` }, { naam: d.naam, url: `/doekjes/${p.id}/` }]} />
 <div class="doekje">
 <div class="beelden">{d.beelden.map((b, i) => <Image src={b.bestand} alt={b.alt} widths={[400, 700, 900]} sizes="(max-width: 760px) 92vw, 620px" loading={i ? 'lazy' : 'eager'} />)}</div>
 <div>
 <h1>{d.naam}</h1>
-<p class="prijs">{d.prijs !== null ? euro(d.prijs) : 'Prijs volgt'}</p>
-<div class="body"><Content /></div>
-{teKoop
-  ? <><button class="knop" type="button" data-koop={p.id} data-max={d.voorraad}>In winkelmandje</button><p role="status" style="margin-top:12px"></p></>
-  : <a class="knop" href={`/knuffeldoekje-op-maat/?doekje=${p.id}`}>{d.prijs === null ? 'Vraag dit doekje aan' : 'Uitverkocht, laat er een maken'}</a>}
-<dl>{kenmerken.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+<p class="prijs">{d.prijs !== null ? euro(d.prijs) : 'Prijs op aanvraag'}</p>
+<div class="body"><Content />{d.afmeting && <p>Afmeting: {d.afmeting}</p>}</div>
+<a class="knop" href="#aanvragen">Vraag dit doekje aan</a>
+<p style="margin-top:14px">Vrijblijvend. <a href="#materialen">Lees eerst over de materialen</a>.</p>
 </div></div>
+<section class="materialen" id="materialen">
+<h2>Materialen</h2>
+<div class="stoflijst"><Materiaal deel="Buitenkant" id={d.buiten} stof={buiten} /><Materiaal deel="Binnenkant" id={d.binnen} stof={binnen} /></div>
+<div class="maak"><h3>Kop en afwerking</h3><dl><div><dt>Kop</dt><dd>{d.kop}</dd></div><div><dt>Gezicht</dt><dd>{d.gezicht}</dd></div><div><dt>Gemaakt</dt><dd>Met de hand genaaid, thuis in Flevoland</dd></div></dl>
+<p style="margin-top:14px">Wil je meer weten over badstof, viscose uit bamboe en keurmerken? Dat staat op de pagina <a href="/stoffen/">Stoffen en materialen</a>.</p></div>
+</section>
+<section class="aanvraag" id="aanvragen">
+<h2>Vraag dit doekje aan</h2>
+<p>Je krijgt per mail een voorstel met prijs, maaktijd en verzendkosten. Pas na je akkoord wordt het doekje genaaid.</p>
+<Formulier soort="doekje" knop="Verstuur je aanvraag" bedankt="Bedankt, je aanvraag is verstuurd. Je krijgt per mail een voorstel.">
+<input type="hidden" name="doekje" value={d.naam}>
+<div><label for="d-aantal">Aantal</label><input id="d-aantal" name="aantal" type="number" min="1" max="50" value="1" required></div>
+<div><label for="d-wanneer">Wanneer heb je het nodig? (niet verplicht)</label><input id="d-wanneer" name="wanneer" maxlength="80"></div>
+<div><label for="d-bericht">Je wensen, zoals een naam of een andere print (niet verplicht)</label><textarea id="d-bericht" name="bericht" maxlength="3000"></textarea></div>
+<div><label for="d-naam">Je naam</label><input id="d-naam" name="naam" autocomplete="name" required maxlength="120"></div>
+<div><label for="d-email">Je e-mailadres</label><input id="d-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+</Formulier>
+</section>
 </Basis>
-<script>
-  import { lees, bewaar } from '../../scripts/mandje';
-  const knop = document.querySelector<HTMLButtonElement>('[data-koop]');
-  knop?.addEventListener('click', () => {
-    const m = lees(), slug = knop.dataset.koop!, max = Number(knop.dataset.max);
-    const vol = (m[slug] || 0) >= max;
-    if (!vol) { m[slug] = (m[slug] || 0) + 1; bewaar(m); }
-    const status = knop.nextElementSibling!;
-    status.innerHTML = vol ? 'Meer zijn er niet op voorraad. ' : 'Toegevoegd. ';
-    const a = Object.assign(document.createElement('a'), { href: '/winkelmandje/', textContent: 'Bekijk je winkelmandje' });
-    status.append(a);
-  });
-</script>

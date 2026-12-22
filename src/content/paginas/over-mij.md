@@ -1,14 +1,14 @@
 ---
 titel: Over mij
-omschrijving: Maak kennis met de maakster van Babyknuffeldoekjes. Elk doekje wordt thuis in Flevoland met de hand genaaid.
+omschrijving: Babyknuffeldoekjes worden met de hand gemaakt, thuis in Flevoland en in kleine aantallen.
 ---
 
-Ik ben [naam] en ik maak de doekjes van Babyknuffeldoekjes zelf, thuis in Flevoland.
-
-## Hoe het begon
-
-[Tekst: waarom ben je begonnen, voor wie was het eerste doekje]
+Ik maak de doekjes van Babyknuffeldoekjes zelf, thuis in Flevoland. Het zijn cadeaus voor pasgeboren baby's, en daarom begint elk doekje bij de stof.
 
 ## Hoe ik werk
 
-[Tekst: van stof kiezen tot de laatste naad]
+Ik werk in kleine aantallen en maak een doekje pas als jij het voorstel goed vindt. De buitenkant is van zachte badstof, de binnenkant van een gladde stof met een print. De ogen en de neus borduur ik.
+
+## Op maat
+
+Zoek je een andere kleur of print? Schrijf op wat je in gedachten hebt, dan denk ik mee. [Vraag een doekje op maat aan](/knuffeldoekje-op-maat/).

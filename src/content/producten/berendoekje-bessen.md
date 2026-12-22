@@ -2,14 +2,16 @@
 naam: Berendoekje, bessen
 soort: berendoekjes
 kort: Met strandprint aan de binnenkant
-omschrijving: Handgemaakt berendoekje van bessenkleurige bamboe badstof met een strandprint aan de binnenkant. In kleine aantallen genaaid in Flevoland.
+omschrijving: Handgemaakt berendoekje van zachte bamboe badstof in bessenkleur, met een strandprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
 volgorde: 2
+# prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs op aanvraag".
 prijs: null
-voorraad: 0
-afmeting: "[afmeting]"
-buitenkant: "Badstof van 40% viscose uit bamboe, 40% katoen en 20% polyester"
-binnenkant: "Strandprint. [samenstelling]"
-wassen: "[wasadvies voor het hele doekje]"
+# afmeting invullen zodra bekend, bijvoorbeeld: "30 x 30 cm"
+afmeting: ""
+buiten: bessen
+binnen: strand
+kop: Gevulde berenkop met ronde oren, van dezelfde badstof als het doekje
+gezicht: Ogen en neus zijn geborduurd. Er zitten geen losse knopen of kralen op.
 beelden:
   - bestand: ../../assets/doekjes/beer-bessen.webp
     alt: Bessenkleurig berendoekje, ingerold
@@ -17,6 +19,6 @@ beelden:
     alt: Bessenkleurig berendoekje, uitgevouwen met strandprint
 ---
 
-Een berenkop om vast te houden en een zacht doekje eraan. De buitenkant is bessenkleurige badstof, aan de binnenkant zit een strandprint.
+Een berenkop om vast te houden en een zacht doekje eraan. De buitenkant is bamboe badstof in een warme bessenkleur. Aan de binnenkant zit een vrolijke strandprint met flamingo's en meeuwen.
 
-[Vul aan: voor wie is dit doekje, wat maakt het bijzonder, hoe is het afgewerkt]
+Elke beer wordt met de hand gemaakt, dus geen twee zijn helemaal gelijk.

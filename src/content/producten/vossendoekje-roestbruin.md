@@ -2,15 +2,16 @@
 naam: Vossendoekje, roestbruin
 soort: vossendoekjes
 kort: Met vossenprint aan de binnenkant
-omschrijving: Handgemaakt vossendoekje van roestbruine badstof met een vossenprint aan de binnenkant. In kleine aantallen genaaid in Flevoland.
+omschrijving: Handgemaakt vossendoekje van roestbruine badstof met een katoenen vossenprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
 volgorde: 1
-# prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs volgt".
+# prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs op aanvraag".
 prijs: null
-voorraad: 0
-afmeting: "[afmeting]"
-buitenkant: "Badstof, roestbruin. [samenstelling]"
-binnenkant: "100% katoen met vossenprint"
-wassen: "[wasadvies]"
+# afmeting invullen zodra bekend, bijvoorbeeld: "30 x 30 cm"
+afmeting: ""
+buiten: roest
+binnen: vossen
+kop: Gevulde vossenkop met rechtopstaande oren en een lichte snuit, van dezelfde soort badstof
+gezicht: Ogen en neus zijn geborduurd. Er zitten geen losse knopen of kralen op.
 beelden:
   - bestand: ../../assets/doekjes/vos.webp
     alt: Roestbruin vossendoekje, ingevouwen
@@ -20,6 +21,6 @@ beelden:
     alt: De kop van het vossendoekje van dichtbij
 ---
 
-Een vossenkop om vast te houden en een zacht doekje eraan. De buitenkant is roestbruine badstof, aan de binnenkant lopen kleine vosjes.
+Een vossenkop om vast te houden en een zacht doekje eraan. De buitenkant is roestbruine badstof. Sla je het doekje open, dan zie je kleine vosjes op lichtgeel katoen.
 
-[Vul aan: voor wie is dit doekje, wat maakt het bijzonder, hoe is het afgewerkt]
+Elke vos wordt met de hand gemaakt, dus geen twee zijn helemaal gelijk.

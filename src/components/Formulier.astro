@@ -1,6 +1,6 @@
 ---
 // Verstuurt naar de worker (/api/formulier/). Werkt ook zonder JavaScript.
-interface Props { soort: 'op-maat' | 'contact' | 'herroeping' | 'bestelling'; knop: string; bedankt: string }
+interface Props { soort: 'doekje' | 'op-maat' | 'contact'; knop: string; bedankt: string }
 const { soort, knop, bedankt } = Astro.props;
 ---
 <form class="formulier" method="post" action="/api/formulier/" data-bedankt={bedankt}>
@@ -28,7 +28,6 @@ const { soort, knop, bedankt } = Astro.props;
         if (!res.ok) throw new Error(String(res.status));
         status.textContent = form.dataset.bedankt!;
         form.reset();
-        form.dispatchEvent(new CustomEvent('verstuurd', { bubbles: true }));
       } catch {
         status.textContent = 'Versturen is niet gelukt. Controleer je gegevens en probeer het opnieuw.';
       }

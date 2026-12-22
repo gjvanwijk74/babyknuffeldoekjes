@@ -1,0 +1,16 @@
+---
+// Eén stof met alles wat er zeker over bekend is.
+import { Image } from 'astro:assets';
+import { stof as beeld } from '../data/beelden';
+interface Stof { stof: string; gevoel?: string; samenstelling?: string; gewicht?: string; keurmerk?: string; wassen?: string }
+interface Props { stof: Stof; id?: string; deel?: string }
+const { stof: s, id, deel } = Astro.props;
+const rijen = [['Hoe het voelt', s.gevoel], ['Samenstelling', s.samenstelling], ['Gewicht', s.gewicht], ['Keurmerk', s.keurmerk], ['Wassen', s.wassen]].filter(([, v]) => v);
+const mist = [!s.samenstelling && 'de samenstelling', !s.wassen && 'het wasadvies'].filter(Boolean).join(' en ');
+---
+<article class="materiaal" style={id ? undefined : 'grid-template-columns:minmax(0,1fr)'}>
+{id && <Image src={beeld[id]} alt={s.stof} widths={[200, 400]} sizes="(max-width: 760px) 90vw, 200px" />}
+<div><h3>{deel ? `${deel}: ${s.stof.charAt(0).toLowerCase()}${s.stof.slice(1)}` : s.stof}</h3>
+<dl>{rijen.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+{mist && <p style="margin-top:10px">Wil je {mist} van deze stof weten? Vraag ernaar in je aanvraag.</p>}</div>
+</article>

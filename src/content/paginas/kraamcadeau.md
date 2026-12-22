@@ -1,14 +1,18 @@
 ---
 titel: Kraamcadeau
-omschrijving: Een handgemaakt knuffeldoekje als kraamcadeau, kant-en-klaar of op maat met naam. Gemaakt in Flevoland.
+omschrijving: Een handgemaakt knuffeldoekje als kraamcadeau, op aanvraag gemaakt in Flevoland. Kies een beer of een vos, of laat er een op maat maken.
 ---
 
-Een knuffeldoekje is een persoonlijk kraamcadeau: met de hand gemaakt, en op maat ook met de naam van het kindje.
+Een knuffeldoekje is een persoonlijk kraamcadeau: met de hand gemaakt en zacht om vast te houden.
 
-## Klaar om te geven
+## Kies een beer of een vos
 
-[Tekst: cadeauverpakking ja of nee, kaartje erbij, direct naar de ouders sturen]
+Bekijk de [berendoekjes](/berendoekjes/) en [vossendoekjes](/vossendoekjes/). Bij elk doekje lees je van welke stoffen het is gemaakt.
 
-## Op maat, met naam
+## Laat er een op maat maken
 
-[Tekst: wat kan er, hoeveel weken van tevoren aanvragen]
+Past een andere kleur beter bij de babykamer of het geboortekaartje? Dan stel je zelf een combinatie samen.
+
+## Op tijd aanvragen
+
+De doekjes worden na je akkoord genaaid. Zet in je aanvraag wanneer je het cadeau nodig hebt, dan hoor je of dat lukt.

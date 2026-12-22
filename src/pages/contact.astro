@@ -3,10 +3,11 @@ import Basis from '../layouts/Basis.astro';
 import Kruimel from '../components/Kruimel.astro';
 import Formulier from '../components/Formulier.astro';
 import site from '../data/site.json';
+const gegevens = [site.bedrijfsnaam, site.adres, site.email, site.kvk && `KVK ${site.kvk}`, site.btw && `btw ${site.btw}`].filter(Boolean);
 ---
 <Basis titel="Contact" omschrijving="Stel je vraag aan Babyknuffeldoekjes via het contactformulier.">
 <Kruimel pad={[{ naam: 'Contact', url: '/contact/' }]} />
-<header class="kop"><h1>Contact</h1><p>{site.bedrijfsnaam}, {site.adres}<br>{site.email}<br>KVK {site.kvk}, btw {site.btw}</p></header>
+<header class="kop"><h1>Contact</h1><p>Stel je vraag via het formulier. Wil je een doekje aanvragen? Dat gaat het makkelijkst op de pagina van <a href="/doekjes/">het doekje zelf</a>.</p>{gegevens.length > 0 && <p>{gegevens.join(", ")}</p>}</header>
 <Formulier soort="contact" knop="Verstuur je bericht" bedankt="Bedankt, je bericht is verstuurd.">
 <div><label for="c-naam">Naam</label><input id="c-naam" name="naam" autocomplete="name" required maxlength="120"></div>
 <div><label for="c-email">E-mailadres</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>

@@ -1,8 +1,8 @@
 ---
 titel: Berendoekjes
-omschrijving: Handgemaakte berendoekjes van zachte badstof, met een print aan de binnenkant. In kleine aantallen genaaid in Flevoland.
+omschrijving: Handgemaakte berendoekjes van zachte badstof, met een print aan de binnenkant. Op aanvraag gemaakt in Flevoland.
 ---
 
-Berendoekjes hebben een zachte berenkop en een doekje van badstof, met een print aan de binnenkant.
+Een berendoekje heeft een gevulde berenkop met ronde oren en een doekje van badstof. Aan de binnenkant zit een gladde stof met een print. De ogen en de neus zijn geborduurd.
 
-[Vul aan: 2 of 3 zinnen over de beren]
+Liever een andere kleur of print? [Vraag een doekje op maat aan](/knuffeldoekje-op-maat/).

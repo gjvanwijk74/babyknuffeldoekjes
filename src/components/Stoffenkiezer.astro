@@ -2,7 +2,9 @@
 // Kies een buitenstof en een print en zie ze samen op een doekje.
 import { Image } from 'astro:assets';
 import { stof } from '../data/beelden';
-import stoffen from '../data/stoffen.json';
+import data from '../data/stoffen.json';
+// Stoffen met "bevestigd": false staan klaar, maar zijn niet te kiezen.
+const stoffen = { buiten: data.buiten.filter((s) => s.bevestigd), binnen: data.binnen.filter((s) => s.bevestigd) };
 interface Props { kop?: boolean }
 const { kop = true } = Astro.props;
 const start = { b: 'bessen', i: 'vossen' };

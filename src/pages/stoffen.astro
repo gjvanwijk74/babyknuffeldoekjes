@@ -2,6 +2,8 @@
 import { getEntry, render } from 'astro:content';
 import Basis from '../layouts/Basis.astro';
 import Kruimel from '../components/Kruimel.astro';
+import Materiaal from '../components/Materiaal.astro';
+import data from '../data/stoffen.json';
 import Stoffenkiezer from '../components/Stoffenkiezer.astro';
 const p = (await getEntry('paginas', 'stoffen'))!;
 const { Content } = await render(p);
@@ -10,5 +12,6 @@ const { Content } = await render(p);
 <Kruimel pad={[{ naam: 'Stoffen', url: '/stoffen/' }]} />
 <header class="kop"><h1>Stoffen voor je knuffeldoekje</h1><p>Kies een badstof voor de buitenkant en een print voor de binnenkant.</p></header>
 <Stoffenkiezer kop={false} />
+<section class="materialen"><h2>Alle stoffen op een rij</h2><div class="stoflijst">{[...data.buiten, ...data.binnen].filter((s) => s.bevestigd).map((s) => <Materiaal id={s.id} stof={s} />)}</div></section>
 <div class="tekst"><Content /></div>
 </Basis>

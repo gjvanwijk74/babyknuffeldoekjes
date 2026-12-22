@@ -8,7 +8,7 @@ import Stoffenkiezer from '../components/Stoffenkiezer.astro';
 import home from '../data/home.json';
 import { foto, stof } from '../data/beelden';
 const producten = (await getCollection('producten')).sort((a, b) => a.data.volgorde - b.data.volgorde).slice(0, 6);
-const tips = await getCollection('tips');
+const tips = await getCollection('tips', (t) => !t.data.concept);
 const tegels = [
   { url: '/berendoekjes/', naam: 'Berendoekjes', knop: 'Naar de beren', beeld: 'foto-beer', positie: '38% 20%' },
   { url: '/vossendoekjes/', naam: 'Vossendoekjes', knop: 'Naar de vossen', beeld: 'foto-vos-lang', positie: '50% 25%' },
@@ -26,11 +26,11 @@ const tegels = [
 <section class="lijn midden"><h2>{home.collectie}</h2><div class="raster">{producten.map((p) => <ProductKaart product={p} />)}</div><a class="knop" href="/doekjes/">Alle doekjes bekijken</a></section>
 <section class="tegels" aria-label="Soorten doekjes">{tegels.map((t) => <a href={t.url}><Image src={foto[t.beeld]} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 34vw" style={`object-position:${t.positie}`} /><span>{t.naam}</span><span class="knop wit">{t.knop}</span></a>)}</section>
 <Stoffenkiezer />
-<section class="twee" id="opmaat"><div class="t"><h2>{home.opMaat.kop}</h2><p>{home.opMaat.tekst}</p><a class="knop" href="/knuffeldoekje-op-maat/">Vraag een doekje op maat aan</a></div><div class="f"><Image src={stof.strand} alt="Stof met strandprint" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" /><span class="naam">{home.opMaat.voorbeeldnaam}</span></div></section>
-<section class="twee"><div class="f">[Foto van de maakster aan de naaimachine]</div><div class="t"><h2>{home.maakster.kop}</h2><p>{home.maakster.tekst}</p><a class="knop" href="/over-mij/">Lees meer over mij</a></div></section>
-<section class="tips midden"><h2>{home.tips}</h2>
-<div class="r">{tips.map((t) => <a href={`/tips/${t.id}/`}><Image src={stof[t.data.stof]} alt="" widths={[400, 800]} sizes="(max-width: 760px) 92vw, 32vw" />{t.data.titel}</a>)}</div>
-<div class="vragen"><h2>{home.vragenKop}</h2>{home.vragen.map((v, i) => <details open={i === 0}><summary>{v.vraag}</summary><p>{v.antwoord}</p></details>)}</div></section>
+<section class="twee" id="opmaat"><div class="t"><h2>{home.opMaat.kop}</h2><p>{home.opMaat.tekst}</p><a class="knop" href="/knuffeldoekje-op-maat/">Vraag een doekje op maat aan</a></div><div class="f"><Image src={stof.strand} alt="Stof met strandprint" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" /></div></section>
+<section class="twee"><div class="f"><Image src={foto['foto-vos-lang']} alt="Handgemaakt vossendoekje op een houten vloer" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" style="object-position:50% 25%" /></div><div class="t"><h2>{home.maakster.kop}</h2><p>{home.maakster.tekst}</p><a class="knop" href="/over-mij/">Lees meer over mij</a></div></section>
+<section class="tips midden">{tips.length > 0 && <><h2>{home.tips}</h2>
+<div class="r">{tips.map((t) => <a href={`/tips/${t.id}/`}><Image src={stof[t.data.stof]} alt="" widths={[400, 800]} sizes="(max-width: 760px) 92vw, 32vw" />{t.data.titel}</a>)}</div></>}
+<div class="vragen" style={tips.length ? undefined : "margin-top:0"}><h2>{home.vragenKop}</h2>{home.vragen.map((v, i) => <details open={i === 0}><summary>{v.vraag}</summary><p>{v.antwoord}</p></details>)}</div></section>
 </Basis>
 <script>
   // Pijlen naast de grote foto's

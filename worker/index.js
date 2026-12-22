@@ -5,32 +5,12 @@ import site from '../src/data/site.json';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 const regel = (v, n) => clip(v, n).replace(/\s+/g, ' ');
-const euro = (cent) => `€ ${(cent / 100).toFixed(2).replace('.', ',')}`;
 
 const SOORTEN = {
-  'op-maat': { titel: 'Aanvraag op maat', velden: [['Bestaand doekje', 'doekje'], ['Kop', 'kop'], ['Buitenkant', 'buiten'], ['Binnenkant', 'binnen'], ['Naam op het doekje', 'naamOpDoekje'], ['Nodig op', 'wanneer']] },
+  doekje: { titel: 'Aanvraag doekje', velden: [['Doekje', 'doekje', true], ['Aantal', 'aantal'], ['Nodig op', 'wanneer']] },
+  'op-maat': { titel: 'Aanvraag op maat', velden: [['Bestaand doekje', 'doekje'], ['Kop', 'kop'], ['Buitenkant', 'buiten'], ['Binnenkant', 'binnen'], ['Nodig op', 'wanneer']] },
   contact: { titel: 'Bericht', velden: [], bericht: true },
-  herroeping: { titel: 'Herroeping', velden: [['Bestelnummer of datum', 'bestelnummer', true]] },
-  bestelling: { titel: 'Bestelaanvraag', velden: [['Adres', 'adres', true], ['Postcode en plaats', 'plaats', true]] },
 };
-
-// Prijzen komen altijd uit de site zelf, nooit uit de browser van de bezoeker.
-async function bestelregels(invoer, request, env) {
-  let m;
-  try { m = JSON.parse(invoer); } catch { return null; }
-  if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
-  const producten = await (await env.ASSETS.fetch(new Request(new URL('/producten.json', request.url)))).json();
-  const rijen = [];
-  let som = 0;
-  for (const [slug, n] of Object.entries(m)) {
-    const p = Object.hasOwn(producten, slug) ? producten[slug] : null;
-    if (!p || p.prijs === null || !Number.isInteger(n) || n < 1 || n > p.voorraad) return null;
-    const cent = n * Math.round(p.prijs * 100);
-    som += cent;
-    rijen.push([`${n} x ${p.naam}`, euro(cent)]);
-  }
-  return rijen.length ? [...rijen, ['Totaal, exclusief verzendkosten', euro(som)]] : null;
-}
 
 async function formulier(request, env) {
   const isJson = (request.headers.get('content-type') || '').includes('application/json');
@@ -59,11 +39,6 @@ async function formulier(request, env) {
     const w = regel(d[veld], 160);
     if (verplicht && !w) return klaar(false, 422, veld);
     rijen.push([label, w || '(niet ingevuld)']);
-  }
-  if (d.soort === 'bestelling') {
-    const r = await bestelregels(d.regels, request, env);
-    if (!r) return klaar(false, 422, 'regels');
-    rijen.push(...r);
   }
   if (bericht) rijen.push(['Bericht', bericht]);
 

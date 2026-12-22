@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Basis from '../../layouts/Basis.astro';
 import Kruimel from '../../components/Kruimel.astro';
 export async function getStaticPaths() {
-  return (await getCollection('tips')).map((t) => ({ params: { slug: t.id }, props: { t } }));
+  return (await getCollection('tips', (t) => !t.data.concept)).map((t) => ({ params: { slug: t.id }, props: { t } }));
 }
 const { t } = Astro.props;
 const { Content } = await render(t);

@@ -8,6 +8,9 @@ import Logo from '../components/Logo.astro';
 import site from '../data/site.json';
 import home from '../data/home.json';
 
+import { getCollection } from 'astro:content';
+const tips = await getCollection('tips', (t) => !t.data.concept);
+
 interface Props { titel: string; omschrijving: string; noindex?: boolean; ld?: object }
 const { titel, omschrijving, noindex = false, ld } = Astro.props;
 const pad = Astro.url.pathname;
@@ -16,9 +19,9 @@ const volledig = titel.includes(site.naam) ? titel : `${titel} | ${site.naam}`;
 const verborgen = noindex || !site.live;
 const menu = [
   ['/doekjes/', 'Alle doekjes'], ['/berendoekjes/', 'Berendoekjes'], ['/vossendoekjes/', 'Vossendoekjes'], ['/stoffen/', 'Stoffen'],
-  ['/knuffeldoekje-op-maat/', 'Op maat'], ['/kraamcadeau/', 'Kraamcadeau'], ['/tips/', 'Tips'], ['/over-mij/', 'Over mij'],
+  ['/knuffeldoekje-op-maat/', 'Op maat'], ['/kraamcadeau/', 'Kraamcadeau'], ...(tips.length ? [['/tips/', 'Tips']] : []), ['/over-mij/', 'Over mij'],
 ];
-const org = { '@context': 'https://schema.org', '@type': 'OnlineStore', name: site.naam, url: Astro.site!.href, logo: new URL('/favicon.svg', Astro.site).href };
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: site.naam, url: Astro.site!.href, logo: new URL('/favicon.svg', Astro.site).href };
 const json = (x: object) => JSON.stringify(x).replace(/</g, '\\u003c');
 ---
 <!doctype html>
@@ -44,20 +47,14 @@ const json = (x: object) => JSON.stringify(x).replace(/</g, '\\u003c');
 <p class="strook">{home.strook.tekst} <a href="/knuffeldoekje-op-maat/">{home.strook.link}</a></p>
 <header class="top">
 <Logo label="Babyknuffeldoekjes, home" />
-<div class="hulp"><a href="/winkelmandje/" aria-label="Winkelmandje"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.5 7h15l1 13.5h-17zM7.5 9.5V5a3.5 3.5 0 0 1 7 0v4.5"></path></svg><span class="teller" data-teller hidden></span></a></div>
 <nav class="menu" aria-label="Hoofdmenu">{menu.map(([url, naam]) => <a href={url} class:list={{ op: naam === 'Op maat' }} aria-current={pad === url ? 'page' : undefined}>{naam}</a>)}</nav>
 </header>
 <main id="inhoud"><slot /></main>
 <p class="plus">{home.pluspunten.map((p) => <span>{p}</span>)}</p>
 <footer class="voet"><div>
-<div><Logo label="Babyknuffeldoekjes, home" /><p style="margin-top:18px;max-width:34ch">Handgemaakte knuffeldoekjes uit Flevoland.<br>KVK {site.kvk}<br>{site.email}</p></div>
-<div><h3>Service</h3><ul><li><a href="/verzenden-en-retour/">Verzenden en retour</a></li><li><a href="/herroepen/">Bestelling herroepen</a></li><li><a href="/contact/">Contact</a></li><li><a href="/algemene-voorwaarden/">Algemene voorwaarden</a></li><li><a href="/privacyverklaring/">Privacyverklaring</a></li></ul></div>
+<div><Logo label="Babyknuffeldoekjes, home" /><p style="margin-top:18px;max-width:34ch">Handgemaakte knuffeldoekjes uit Flevoland.{site.kvk && <><br>KVK {site.kvk}</>}{site.email && <><br><a href={`mailto:${site.email}`}>{site.email}</a></>}</p></div>
+<div><h3>Service</h3><ul><li><a href="/zo-werkt-het/">Zo werkt het</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacyverklaring/">Privacyverklaring</a></li></ul></div>
 <div><h3>Babyknuffeldoekjes</h3><ul>{menu.map(([url, naam]) => <li><a href={url}>{naam}</a></li>)}</ul></div>
 </div></footer>
-<script>
-  import { toonTeller } from '../scripts/mandje';
-  toonTeller();
-  addEventListener('mandje', toonTeller);
-</script>
 </body>
 </html>

@@ -6,7 +6,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": true,
+    // Beelden, lettertypes en opmaak gaan buiten de worker om en tellen niet mee.
+    "run_worker_first": ["/*", "!/_astro/*", "!/favicon.svg"],
     "not_found_handling": "404-page"
   },
   // Aanzetten zodra beide domeinen in Cloudflare staan:

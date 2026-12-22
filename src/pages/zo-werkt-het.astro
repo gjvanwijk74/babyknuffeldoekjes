@@ -1,0 +1,16 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Kruimel from '../components/Kruimel.astro';
+const stappen = [
+  ['Je vraagt een doekje aan', 'Kies een doekje of stel zelf een combinatie samen, en vul het formulier in.'],
+  ['Je krijgt een voorstel', 'Per mail, met de prijs, de maaktijd en de verzendkosten.'],
+  ['Jij beslist', 'Je zit nergens aan vast tot je akkoord geeft.'],
+  ['Het doekje wordt genaaid', 'Met de hand, thuis in Flevoland. Daarna gaat het naar je toe.'],
+];
+---
+<Basis titel="Zo werkt het" omschrijving="Knuffeldoekjes op aanvraag: je vraagt een doekje aan, krijgt per mail een voorstel met prijs en maaktijd, en beslist dan pas.">
+<Kruimel pad={[{ naam: 'Zo werkt het', url: '/zo-werkt-het/' }]} />
+<header class="kop"><h1>Zo werkt het</h1><p>Alle doekjes worden op aanvraag gemaakt.</p></header>
+<ol class="stappen">{stappen.map(([k, t]) => <li><b>{k}</b>{t}</li>)}</ol>
+<div class="tekst"><h2>Verzenden en retour</h2><p>De verzendkosten en de afspraken over retourneren staan in je voorstel, zodat je ze kent voordat je akkoord geeft.</p><h2>Klaar om te kiezen?</h2><p><a href="/doekjes/">Bekijk de doekjes</a> of <a href="/knuffeldoekje-op-maat/">vraag een doekje op maat aan</a>.</p></div>
+</Basis>

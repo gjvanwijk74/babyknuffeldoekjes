@@ -7,7 +7,7 @@ Website met kleine webshop voor babyknuffeldoekjes.nl. Astro, statisch gebouwd, 
 ```
 npm install
 npm run dev          # site lokaal, zonder formulieren
-npm run preview      # site met worker, formulieren en winkelmandje
+npm run preview      # site met worker, formulieren
 npm run check:copy   # wat er nog ontbreekt voor livegang
 npm run deploy       # bouwen en naar Cloudflare
 ```
@@ -16,28 +16,26 @@ npm run deploy       # bouwen en naar Cloudflare
 
 | Wat | Waar |
 |---|---|
-| Doekjes: tekst, prijs, voorraad, foto's | `src/content/producten/` (één bestand per doekje) |
+| Doekjes: tekst, prijs, afmeting, foto's | `src/content/producten/` (één bestand per doekje) |
 | Berendoekjes en Vossendoekjes | `src/content/soorten/` |
-| Over mij, Kraamcadeau, Op maat, Stoffen, voorwaarden, privacy | `src/content/paginas/` |
-| Tips | `src/content/tips/` (`concept: true` houdt een tip uit Google) |
+| Over mij, Kraamcadeau, Op maat, Stoffen, privacy | `src/content/paginas/` |
+| Tips | `src/content/tips/` (`concept: true` houdt een tip van de site) |
 | Homepage en veelgestelde vragen | `src/data/home.json` |
 | Stoffen | `src/data/stoffen.json` |
 | Bedrijfsgegevens en livegang | `src/data/site.json` |
 | Kleuren en opmaak | `src/styles/global.css` |
 | Formulieren en doorverwijzing van .com | `worker/index.js` |
 
-Alles tussen [haken] moet nog worden ingevuld.
+## Op aanvraag
 
-## Winkel
+Alle doekjes zijn op aanvraag. Elk doekje heeft een eigen formulier; er is geen winkelmandje en geen online betaling. Een versie met winkelmandje staat in de eerste commit (658fac8).
 
-Een doekje is te bestellen zodra `prijs` en `voorraad` zijn ingevuld. Zonder prijs toont de site "Prijs volgt" met een aanvraagknop. Het winkelmandje verstuurt nu een bestelaanvraag per e-mail; er is nog geen online betaling. De worker rekent met de prijzen uit de site, niet met wat de browser stuurt. De voorraad wordt niet automatisch verlaagd.
+Materialen staan per stof in `src/data/stoffen.json`. Vul alleen in wat op papier staat. Ontbreekt de samenstelling of het wasadvies, dan nodigt de site uit om ernaar te vragen. Een stof met `"bevestigd": false` is niet te kiezen.
 
-## Voor livegang
+## Livegang
 
-1. `npm run check:copy` geeft geen open punten meer.
-2. Domeinen in Cloudflare, daarna `routes` aanzetten in `wrangler.jsonc`.
-3. E-mail: Cloudflare Email Routing aanzetten, ontvangstadres bevestigen, `MAIL_TO` instellen in het dashboard.
-4. Betaling kiezen en bouwen, als de shop direct moet kunnen verkopen.
-5. Voorwaarden, retourregels, herroeping en privacy laten controleren. `/herroepen/` stuurt nu alleen een e-mail naar de winkel, nog geen ontvangstbevestiging naar de klant.
-6. CE-markering en productveiligheid geregeld.
-7. `"live": true` in `src/data/site.json`. Tot dan staat de hele site op noindex.
+1. Beide domeinen in Cloudflare, daarna `routes` aanzetten in `wrangler.jsonc`.
+2. E-mail: domein aanmelden bij Email Service, ontvangstadres bevestigen, `MAIL_TO` instellen als variabele in Cloudflare. Zet het adres niet in deze repo.
+3. Op het workers.dev-adres staat de site altijd op noindex. Op het eigen domein is hij vindbaar zolang `"live": true` in `src/data/site.json` staat.
+4. Bedrijfsnaam, adres, KVK en btw invullen in `src/data/site.json`; ze verschijnen dan vanzelf op de site.
+5. CE-markering en productveiligheid regelen voordat het eerste doekje wordt geleverd.
