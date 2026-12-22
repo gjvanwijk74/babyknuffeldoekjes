@@ -1,0 +1,12 @@
+---
+import { getEntry, render } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import Kruimel from '../components/Kruimel.astro';
+const p = (await getEntry('paginas', 'over-mij'))!;
+const { Content } = await render(p);
+---
+<Basis titel={p.data.titel} omschrijving={p.data.omschrijving}>
+<Kruimel pad={[{ naam: p.data.titel, url: '/over-mij/' }]} />
+<header class="kop"><h1>Over mij</h1></header>
+<div class="tekst"><Content /></div>
+</Basis>

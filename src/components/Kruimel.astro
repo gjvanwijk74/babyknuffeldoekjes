@@ -1,0 +1,7 @@
+---
+interface Props { pad: { naam: string; url: string }[] }
+const pad = [{ naam: 'Home', url: '/' }, ...Astro.props.pad];
+const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: pad.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.naam, item: new URL(p.url, Astro.site).href })) };
+---
+<nav class="kruimel" aria-label="Kruimelpad"><ol>{pad.map((p, i) => <li>{i < pad.length - 1 ? <a href={p.url}>{p.naam}</a> : <span aria-current="page">{p.naam}</span>}</li>)}</ol></nav>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')}></script>

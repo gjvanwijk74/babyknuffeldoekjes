@@ -1,0 +1,14 @@
+{
+  "buiten": [
+    { "id": "bessen", "naam": "Bessen", "info": "Badstof van 40% viscose uit bamboe, 40% katoen en 20% polyester. Wassen op 30 °C.", "bevestigd": true },
+    { "id": "roest", "naam": "Roestbruin", "info": "Badstof. [samenstelling en wasadvies]", "bevestigd": true },
+    { "id": "bruin", "naam": "Kastanjebruin", "info": "Badstof. [samenstelling en wasadvies]", "bevestigd": true }
+  ],
+  "binnen": [
+    { "id": "vossen", "naam": "Vosjes", "info": "100% katoen. [wasadvies]", "bevestigd": true },
+    { "id": "strand", "naam": "Strand", "info": "[samenstelling en wasadvies]", "bevestigd": true },
+    { "id": "bos", "naam": "Bos", "info": "[samenstelling en wasadvies]", "bevestigd": false },
+    { "id": "sterren", "naam": "Sterren", "info": "[samenstelling en wasadvies]", "bevestigd": false },
+    { "id": "flamingo", "naam": "Flamingo", "info": "[samenstelling en wasadvies]", "bevestigd": false }
+  ]
+}

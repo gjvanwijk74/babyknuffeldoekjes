@@ -1,0 +1,38 @@
+---
+// Verstuurt naar de worker (/api/formulier/). Werkt ook zonder JavaScript.
+interface Props { soort: 'op-maat' | 'contact' | 'herroeping' | 'bestelling'; knop: string; bedankt: string }
+const { soort, knop, bedankt } = Astro.props;
+---
+<form class="formulier" method="post" action="/api/formulier/" data-bedankt={bedankt}>
+<input type="hidden" name="soort" value={soort}>
+<p class="hp" aria-hidden="true"><label>Laat dit veld leeg <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<slot />
+<p style="font-size:15px">Je gegevens gebruiken we alleen om je bericht te beantwoorden. Lees de <a href="/privacyverklaring/">privacyverklaring</a>.</p>
+<button class="knop" type="submit">{knop}</button>
+<p role="status"></p>
+</form>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.formulier')) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const knop = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const status = form.querySelector('[role=status]')!;
+      knop.disabled = true;
+      status.textContent = 'Bezig met versturen';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        status.textContent = form.dataset.bedankt!;
+        form.reset();
+        form.dispatchEvent(new CustomEvent('verstuurd', { bubbles: true }));
+      } catch {
+        status.textContent = 'Versturen is niet gelukt. Controleer je gegevens en probeer het opnieuw.';
+      }
+      knop.disabled = false;
+    });
+  }
+</script>

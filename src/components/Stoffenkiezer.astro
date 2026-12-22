@@ -1,0 +1,58 @@
+---
+// Kies een buitenstof en een print en zie ze samen op een doekje.
+import { Image } from 'astro:assets';
+import { stof } from '../data/beelden';
+import stoffen from '../data/stoffen.json';
+interface Props { kop?: boolean }
+const { kop = true } = Astro.props;
+const start = { b: 'bessen', i: 'vossen' };
+const groepen = [
+  { soort: 'b', titel: 'Buitenkant', lijst: stoffen.buiten },
+  { soort: 'i', titel: 'Binnenkant', lijst: stoffen.binnen },
+] as const;
+const laag = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+---
+<section class="kies midden" id="stoffen">
+{kop && <><h2>Kies je stoffen en zie het doekje</h2><p style="margin-top:10px">Een zachte badstof voor de buitenkant, een print voor de binnenkant.</p></>}
+<div class="r">
+<div class="lap" aria-hidden="true">
+<div class="buiten"><div>{stoffen.buiten.map((s) => <Image data-laag="b" data-stof={s.id} src={stof[`${s.id}-groot`] ?? stof[s.id]} alt="" width={760} style={`${laag};opacity:${s.id === start.b ? 1 : 0}`} />)}</div></div>
+<div class="binnen"><div>{stoffen.binnen.map((s) => <Image data-laag="i" data-stof={s.id} src={stof[s.id]} alt="" width={640} style={`${laag};opacity:${s.id === start.i ? 1 : 0}`} />)}</div></div>
+<svg viewBox="0 0 100 100"><path d="M96 34V8q0-4-4-4H8q-4 0-4 4v84q0 4 4 4h26" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".6" stroke-dasharray="2 1.6"></path><path d="M36.5 91V36.5H91" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width=".6" stroke-dasharray="2 1.6"></path></svg>
+</div>
+<div>
+{groepen.map((g) => {
+  const nu = g.lijst.find((s) => s.id === start[g.soort])!;
+  return <>
+<h3>{g.titel}: <span data-naam={g.soort} aria-live="polite">{nu.naam}</span></h3>
+<div class="stalen">{g.lijst.map((s) => <button type="button" data-soort={g.soort} data-stof={s.id} data-label={s.naam} data-info={s.info} aria-pressed={s.id === nu.id ? 'true' : 'false'}><Image src={stof[s.id]} alt="" width={160} height={160} />{s.naam}</button>)}</div>
+<p class="info" data-uitleg={g.soort}>{nu.info}</p></>;
+})}
+<a class="knop" data-aanvraag href={`/knuffeldoekje-op-maat/?buiten=${start.b}&binnen=${start.i}`} style="margin-top:14px">Vraag deze combinatie aan</a>
+</div></div>
+</section>
+<style>
+.lap{position:relative;width:100%;aspect-ratio:1;transform:rotate(-4deg)}
+.lap>*{position:absolute;inset:0;width:100%;height:100%}
+.buiten{filter:drop-shadow(0 12px 14px rgba(50,30,35,.28))}
+.buiten>div{position:absolute;inset:0;border-radius:22px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 34%,34% 100%,0 100%)}
+.binnen{filter:drop-shadow(-3px -4px 7px rgba(50,30,35,.35))}
+.binnen>div{position:absolute;left:34%;top:34%;width:66%;height:66%;overflow:hidden;clip-path:polygon(0 0,100% 0,0 100%)}
+button[aria-pressed=true] img{border-color:#1E1C1B}
+</style>
+<script>
+  for (const kies of document.querySelectorAll<HTMLElement>('.kies')) {
+    const keuze: Record<string, string> = { b: 'bessen', i: 'vossen' };
+    kies.addEventListener('click', (e) => {
+      const knop = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-stof]');
+      if (!knop) return;
+      const { soort = '', stof = '', label = '', info = '' } = knop.dataset;
+      keuze[soort] = stof;
+      for (const k of kies.querySelectorAll(`button[data-soort="${soort}"]`)) k.setAttribute('aria-pressed', String(k === knop));
+      for (const l of kies.querySelectorAll<HTMLElement>(`[data-laag="${soort}"]`)) l.style.opacity = l.dataset.stof === stof ? '1' : '0';
+      kies.querySelector(`[data-naam="${soort}"]`)!.textContent = label;
+      kies.querySelector(`[data-uitleg="${soort}"]`)!.textContent = info;
+      kies.querySelector<HTMLAnchorElement>('[data-aanvraag]')!.href = `/knuffeldoekje-op-maat/?buiten=${keuze.b}&binnen=${keuze.i}`;
+    });
+  }
+</script>

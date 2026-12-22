@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import Kruimel from '../components/Kruimel.astro';
+import Stoffenkiezer from '../components/Stoffenkiezer.astro';
+const p = (await getEntry('paginas', 'stoffen'))!;
+const { Content } = await render(p);
+---
+<Basis titel={p.data.titel} omschrijving={p.data.omschrijving}>
+<Kruimel pad={[{ naam: 'Stoffen', url: '/stoffen/' }]} />
+<header class="kop"><h1>Stoffen voor je knuffeldoekje</h1><p>Kies een badstof voor de buitenkant en een print voor de binnenkant.</p></header>
+<Stoffenkiezer kop={false} />
+<div class="tekst"><Content /></div>
+</Basis>

@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import Basis from '../../layouts/Basis.astro';
+import Kruimel from '../../components/Kruimel.astro';
+export async function getStaticPaths() {
+  return (await getCollection('tips')).map((t) => ({ params: { slug: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const { Content } = await render(t);
+---
+<Basis titel={t.data.titel} omschrijving={t.data.omschrijving} noindex={t.data.concept}>
+<Kruimel pad={[{ naam: 'Tips', url: '/tips/' }, { naam: t.data.titel, url: `/tips/${t.id}/` }]} />
+<header class="kop"><h1>{t.data.titel}</h1></header>
+<article class="tekst"><Content /></article>
+</Basis>

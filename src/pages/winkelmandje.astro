@@ -1,0 +1,59 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Formulier from '../components/Formulier.astro';
+---
+<Basis titel="Winkelmandje" omschrijving="De doekjes in je winkelmandje." noindex>
+<header class="kop"><h1>Winkelmandje</h1></header>
+<div class="mand" data-mand><p class="midden" data-leeg>Je winkelmandje is leeg. <a href="/doekjes/">Bekijk de doekjes</a>.</p><ul style="list-style:none" hidden></ul><p class="totaal" hidden></p></div>
+<div data-bestel hidden>
+<p class="midden" style="padding:0 24px">Met dit formulier vraag je de bestelling aan. Je betaalt nu nog niets.</p>
+<Formulier soort="bestelling" knop="Bestelling aanvragen" bedankt="Je aanvraag is verstuurd.">
+<input type="hidden" name="regels">
+<div><label for="b-naam">Naam</label><input id="b-naam" name="naam" autocomplete="name" required maxlength="120"></div>
+<div><label for="b-email">E-mailadres</label><input id="b-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+<div><label for="b-adres">Straat en huisnummer</label><input id="b-adres" name="adres" autocomplete="street-address" required maxlength="160"></div>
+<div><label for="b-plaats">Postcode en plaats</label><input id="b-plaats" name="plaats" required maxlength="160"></div>
+<div><label for="b-bericht">Opmerking (niet verplicht)</label><textarea id="b-bericht" name="bericht" maxlength="3000"></textarea></div>
+</Formulier></div>
+</Basis>
+<script>
+  import { lees, bewaar } from '../scripts/mandje';
+  type Product = { naam: string; prijs: number | null; voorraad: number };
+  const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
+  const mand = document.querySelector('[data-mand]')!;
+  const lijst = mand.querySelector('ul')!, leeg = mand.querySelector<HTMLElement>('[data-leeg]')!, totaal = mand.querySelector<HTMLElement>('.totaal')!;
+  const bestel = document.querySelector<HTMLElement>('[data-bestel]')!;
+  const regels = bestel.querySelector<HTMLInputElement>('[name=regels]')!;
+  let verstuurd = false;
+  const teken = (producten: Record<string, Product>) => {
+    const m = lees();
+    let som = 0;
+    lijst.replaceChildren();
+    for (const [slug, gewenst] of Object.entries(m)) {
+      const p = producten[slug];
+      if (!p || p.prijs === null || p.voorraad < 1) { delete m[slug]; continue; }
+      const n = (m[slug] = Math.min(gewenst, p.voorraad));
+      som += n * Math.round(p.prijs * 100);
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { href: `/doekjes/${slug}/`, textContent: p.naam });
+      const aantal = Object.assign(document.createElement('input'), { type: 'number', min: '1', max: String(p.voorraad), value: String(n) });
+      aantal.setAttribute('aria-label', `Aantal ${p.naam}`);
+      aantal.addEventListener('change', () => { m[slug] = Math.max(1, Math.min(p.voorraad, Math.floor(Number(aantal.value)) || 1)); bewaar(m); teken(producten); });
+      const prijs = Object.assign(document.createElement('span'), { textContent: euro.format(n * p.prijs) });
+      const weg = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Verwijderen' });
+      weg.setAttribute('aria-label', `${p.naam} verwijderen`);
+      weg.addEventListener('click', () => { delete m[slug]; bewaar(m); teken(producten); });
+      li.append(a, aantal, prijs, weg);
+      lijst.append(li);
+    }
+    const iets = Object.keys(m).length > 0;
+    leeg.hidden = iets || verstuurd;
+    lijst.hidden = totaal.hidden = !iets;
+    bestel.hidden = !iets && !verstuurd;
+    totaal.textContent = `Totaal ${euro.format(som / 100)}, exclusief verzendkosten`;
+    regels.value = JSON.stringify(m);
+  };
+  const producten = await (await fetch('/producten.json')).json();
+  teken(producten);
+  bestel.addEventListener('verstuurd', () => { verstuurd = true; bewaar({}); teken(producten); });
+</script>

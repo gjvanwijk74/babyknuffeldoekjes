@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import Pijl from '../components/Pijl.astro';
+import ProductKaart from '../components/ProductKaart.astro';
+import Stoffenkiezer from '../components/Stoffenkiezer.astro';
+import home from '../data/home.json';
+import { foto, stof } from '../data/beelden';
+const producten = (await getCollection('producten')).sort((a, b) => a.data.volgorde - b.data.volgorde).slice(0, 6);
+const tips = await getCollection('tips');
+const tegels = [
+  { url: '/berendoekjes/', naam: 'Berendoekjes', knop: 'Naar de beren', beeld: 'foto-beer', positie: '38% 20%' },
+  { url: '/vossendoekjes/', naam: 'Vossendoekjes', knop: 'Naar de vossen', beeld: 'foto-vos-lang', positie: '50% 25%' },
+  { url: '/knuffeldoekje-op-maat/', naam: 'Op maat', knop: 'Vraag een voorstel aan', beeld: 'quilt', positie: '8% 50%' },
+];
+---
+<Basis titel={home.titel} omschrijving={home.omschrijving}>
+<section class="held" aria-label="Uitgelicht">
+<div class="rail" tabindex="0" role="group" aria-label="Drie uitgelichte onderwerpen">
+{home.slides.map((s, i) => <div style={`background:${s.kleur}`}><div class="t"><p>{s.kop}</p><p>{s.tekst}</p><a class="knop wit" href={s.link}>{s.knop}</a></div><div class="f"><Image src={foto[s.beeld]} alt={s.alt} widths={[480, 900, 1400]} sizes="(max-width: 760px) 100vw, 62vw" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} style={`object-position:${s.positie}`} /></div></div>)}
+</div>
+<Pijl stap={-1} label="Vorige" /><Pijl stap={1} label="Volgende" />
+</section>
+<section class="midden" style="padding:72px 24px 0"><h1 style="font-size:30px">{home.h1}</h1><p style="margin-top:12px;font-size:18px">{home.intro}</p></section>
+<section class="lijn midden"><h2>{home.collectie}</h2><div class="raster">{producten.map((p) => <ProductKaart product={p} />)}</div><a class="knop" href="/doekjes/">Alle doekjes bekijken</a></section>
+<section class="tegels" aria-label="Soorten doekjes">{tegels.map((t) => <a href={t.url}><Image src={foto[t.beeld]} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 34vw" style={`object-position:${t.positie}`} /><span>{t.naam}</span><span class="knop wit">{t.knop}</span></a>)}</section>
+<Stoffenkiezer />
+<section class="twee" id="opmaat"><div class="t"><h2>{home.opMaat.kop}</h2><p>{home.opMaat.tekst}</p><a class="knop" href="/knuffeldoekje-op-maat/">Vraag een doekje op maat aan</a></div><div class="f"><Image src={stof.strand} alt="Stof met strandprint" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" /><span class="naam">{home.opMaat.voorbeeldnaam}</span></div></section>
+<section class="twee"><div class="f">[Foto van de maakster aan de naaimachine]</div><div class="t"><h2>{home.maakster.kop}</h2><p>{home.maakster.tekst}</p><a class="knop" href="/over-mij/">Lees meer over mij</a></div></section>
+<section class="tips midden"><h2>{home.tips}</h2>
+<div class="r">{tips.map((t) => <a href={`/tips/${t.id}/`}><Image src={stof[t.data.stof]} alt="" widths={[400, 800]} sizes="(max-width: 760px) 92vw, 32vw" />{t.data.titel}</a>)}</div>
+<div class="vragen"><h2>{home.vragenKop}</h2>{home.vragen.map((v, i) => <details open={i === 0}><summary>{v.vraag}</summary><p>{v.antwoord}</p></details>)}</div></section>
+</Basis>
+<script>
+  // Pijlen naast de grote foto's
+  for (const p of document.querySelectorAll<HTMLElement>('[data-rail]')) p.addEventListener('click', () => {
+    const rij = p.parentElement!.querySelector('.rail')!;
+    const max = rij.scrollWidth - rij.clientWidth;
+    let doel = rij.scrollLeft + Number(p.dataset.stap) * rij.clientWidth;
+    if (doel > max + 5) doel = 0;
+    if (doel < -5) doel = max;
+    rij.scrollTo({ left: doel, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+</script>

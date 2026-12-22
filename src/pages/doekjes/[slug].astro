@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Basis from '../../layouts/Basis.astro';
+import Kruimel from '../../components/Kruimel.astro';
+import { euro } from '../../data/beelden';
+export async function getStaticPaths() {
+  return (await getCollection('producten')).map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content } = await render(p);
+const teKoop = d.prijs !== null && d.voorraad > 0;
+const soortNaam = d.soort === 'berendoekjes' ? 'Berendoekjes' : 'Vossendoekjes';
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product', name: d.naam, description: d.omschrijving,
+  image: d.beelden.map((b) => new URL(b.bestand.src, Astro.site).href),
+  offers: d.prijs !== null ? { '@type': 'Offer', price: d.prijs.toFixed(2), priceCurrency: 'EUR', availability: `https://schema.org/${teKoop ? 'InStock' : 'OutOfStock'}`, url: new URL(`/doekjes/${p.id}/`, Astro.site).href } : undefined,
+};
+const kenmerken = [['Afmeting', d.afmeting], ['Buitenkant', d.buitenkant], ['Binnenkant', d.binnenkant], ['Wassen', d.wassen]];
+---
+<Basis titel={d.naam} omschrijving={d.omschrijving} ld={d.prijs !== null ? ld : undefined}>
+<Kruimel pad={[{ naam: soortNaam, url: `/${d.soort}/` }, { naam: d.naam, url: `/doekjes/${p.id}/` }]} />
+<div class="doekje">
+<div class="beelden">{d.beelden.map((b, i) => <Image src={b.bestand} alt={b.alt} widths={[400, 700, 900]} sizes="(max-width: 760px) 92vw, 620px" loading={i ? 'lazy' : 'eager'} />)}</div>
+<div>
+<h1>{d.naam}</h1>
+<p class="prijs">{d.prijs !== null ? euro(d.prijs) : 'Prijs volgt'}</p>
+<div class="body"><Content /></div>
+{teKoop
+  ? <><button class="knop" type="button" data-koop={p.id} data-max={d.voorraad}>In winkelmandje</button><p role="status" style="margin-top:12px"></p></>
+  : <a class="knop" href={`/knuffeldoekje-op-maat/?doekje=${p.id}`}>{d.prijs === null ? 'Vraag dit doekje aan' : 'Uitverkocht, laat er een maken'}</a>}
+<dl>{kenmerken.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+</div></div>
+</Basis>
+<script>
+  import { lees, bewaar } from '../../scripts/mandje';
+  const knop = document.querySelector<HTMLButtonElement>('[data-koop]');
+  knop?.addEventListener('click', () => {
+    const m = lees(), slug = knop.dataset.koop!, max = Number(knop.dataset.max);
+    const vol = (m[slug] || 0) >= max;
+    if (!vol) { m[slug] = (m[slug] || 0) + 1; bewaar(m); }
+    const status = knop.nextElementSibling!;
+    status.innerHTML = vol ? 'Meer zijn er niet op voorraad. ' : 'Toegevoegd. ';
+    const a = Object.assign(document.createElement('a'), { href: '/winkelmandje/', textContent: 'Bekijk je winkelmandje' });
+    status.append(a);
+  });
+</script>

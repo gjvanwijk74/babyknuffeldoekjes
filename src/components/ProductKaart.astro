@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { euro } from '../data/beelden';
+interface Props { product: CollectionEntry<'producten'> }
+const { id, data } = Astro.props.product;
+---
+<a class="kaart" href={`/doekjes/${id}/`}>
+<Image src={data.beelden[0].bestand} alt={data.beelden[0].alt} widths={[360, 600, 840]} sizes="(max-width: 760px) 92vw, 420px" />
+<b>{data.naam}</b><span>{data.kort}</span><span>{data.prijs ? euro(data.prijs) : 'Prijs volgt'}</span>
+</a>

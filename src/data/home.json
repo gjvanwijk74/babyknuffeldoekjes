@@ -1,0 +1,23 @@
+{
+  "titel": "Babyknuffeldoekjes: handgemaakt in Flevoland",
+  "omschrijving": "Handgemaakte knuffeldoekjes met een berenkop of vossenkop, in kleine aantallen genaaid in Flevoland. Kies een doekje of stel er zelf een samen.",
+  "strook": { "tekst": "Een doekje met naam of in je eigen stof?", "link": "Vraag een doekje op maat aan" },
+  "slides": [
+    { "beeld": "foto-vos", "alt": "Roestbruin vossendoekje op een houten vloer", "positie": "50% 30%", "kleur": "#EDE2DC", "kop": "Het vossendoekje", "tekst": "Een zachte kop om vast te houden, met vosjes aan de binnenkant.", "knop": "Bekijk de vos", "link": "/vossendoekjes/" },
+    { "beeld": "foto-beer", "alt": "Bessenkleurig berendoekje, uitgevouwen op tafel", "positie": "50% 6%", "kleur": "#E3C5C1", "kop": "Het berendoekje", "tekst": "In bessen of kastanjebruin, met een vrolijke print aan de binnenkant.", "knop": "Bekijk de beer", "link": "/berendoekjes/" },
+    { "beeld": "quilt", "alt": "Lappendeken van de stoffen", "positie": "50% 50%", "kleur": "#CBD0C2", "kop": "Jouw stof, jouw naam", "tekst": "Kies zelf de buitenkant en de print. Het doekje wordt speciaal voor jou genaaid.", "knop": "Kies je stoffen", "link": "/stoffen/" }
+  ],
+  "h1": "Babyknuffeldoekjes, met de hand gemaakt in Flevoland",
+  "intro": "Zachte doekjes van babyvriendelijke stoffen, in kleine aantallen genaaid.",
+  "collectie": "Berendoekjes en vossendoekjes",
+  "opMaat": { "kop": "Een kraamcadeau met naam", "tekst": "Een vaste kleur in de babykamer, een naam erop, of een stof die bij het geboortekaartje past. Je krijgt per mail een voorstel met prijs en maaktijd. Pas na je akkoord wordt het doekje genaaid.", "voorbeeldnaam": "Mees" },
+  "maakster": { "kop": "Thuis genaaid, stuk voor stuk", "tekst": "Ik ben [naam] en ik maak de doekjes zelf, thuis in Flevoland. Ik let op twee dingen: een stof die geschikt is voor een baby, en naden die tegen een stootje kunnen." },
+  "tips": "Goed om te weten",
+  "vragenKop": "Veelgestelde vragen",
+  "vragen": [
+    { "vraag": "Kan er een naam op het doekje?", "antwoord": "Ja, bij een doekje op maat. Je geeft de naam door bij je aanvraag." },
+    { "vraag": "Hoe lang duurt een doekje op maat?", "antwoord": "[aantal] weken." },
+    { "vraag": "Wat kost verzenden?", "antwoord": "[verzendkosten]" }
+  ],
+  "pluspunten": ["Met de hand gemaakt in Flevoland", "Kleine aantallen", "Ook op maat, met naam"]
+}

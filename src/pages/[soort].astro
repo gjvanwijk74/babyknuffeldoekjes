@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import Kruimel from '../components/Kruimel.astro';
+import ProductKaart from '../components/ProductKaart.astro';
+export async function getStaticPaths() {
+  return (await getCollection('soorten')).map((s) => ({ params: { soort: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const { Content } = await render(s);
+const producten = (await getCollection('producten', (p) => p.data.soort === s.id)).sort((a, b) => a.data.volgorde - b.data.volgorde);
+---
+<Basis titel={s.data.titel} omschrijving={s.data.omschrijving}>
+<Kruimel pad={[{ naam: s.data.titel, url: `/${s.id}/` }]} />
+<header class="kop"><h1>{s.data.titel}</h1></header>
+<div class="raster">{producten.map((p) => <ProductKaart product={p} />)}</div>
+<div class="tekst"><Content /></div>
+</Basis>
