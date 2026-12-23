@@ -10,13 +10,16 @@
     "run_worker_first": ["/*", "!/_astro/*", "!/favicon.svg"],
     "not_found_handling": "404-page"
   },
-  // Aanzetten zodra beide domeinen in Cloudflare staan:
-  // "routes": [
-  //   { "pattern": "babyknuffeldoekjes.nl", "custom_domain": true },
-  //   { "pattern": "www.babyknuffeldoekjes.nl", "custom_domain": true },
-  //   { "pattern": "babyknuffeldoekjes.com", "custom_domain": true },
-  //   { "pattern": "www.babyknuffeldoekjes.com", "custom_domain": true }
-  // ],
+  // Hoofdadres is babyknuffeldoekjes.nl; de worker stuurt www en .com daarheen door.
+  "routes": [
+    { "pattern": "babyknuffeldoekjes.nl", "custom_domain": true },
+    { "pattern": "www.babyknuffeldoekjes.nl", "custom_domain": true },
+    { "pattern": "babyknuffeldoekjes.com", "custom_domain": true },
+    { "pattern": "www.babyknuffeldoekjes.com", "custom_domain": true }
+  ],
+  // Testadres op workers.dev blijft werken (altijd noindex).
+  "workers_dev": true,
+  "preview_urls": true,
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "CANONICAL_HOST": "babyknuffeldoekjes.nl",
