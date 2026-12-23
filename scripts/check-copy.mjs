@@ -1,5 +1,5 @@
 // Toont wat er nog ontbreekt voor livegang: teksten tussen [haken], concepten,
-// prijzen en stoffen die nog niet bevestigd zijn. Sluit af met code 1 als er iets openstaat.
+// prijzen en stofgegevens die ontbreken. Sluit af met code 1 als er iets openstaat.
 import { readdirSync, readFileSync } from 'node:fs';
 const open = [];
 const haken = /\[[^\]\n]+\](?!\()/g;
@@ -11,11 +11,10 @@ for (const map of readdirSync('src/content')) for (const f of readdirSync(`src/c
   if (/^prijs: null/m.test(t)) open.push([pad, 'prijs nog leeg (site toont: prijs op aanvraag)']);
 }
 for (const [k, v] of Object.entries(JSON.parse(readFileSync('src/data/site.json', 'utf8')))) if (v === '') open.push(['src/data/site.json', `${k} is leeg`]);
-for (const s of Object.values(JSON.parse(readFileSync('src/data/stoffen.json', 'utf8'))).flat()) if (s.bevestigd) for (const k of ['samenstelling', 'wassen']) if (!s[k]) open.push(['src/data/stoffen.json', `${s.naam}: ${k} ontbreekt`]);
+for (const s of Object.values(JSON.parse(readFileSync('src/data/stoffen.json', 'utf8'))).flat()) if (s.kiesbaar) for (const k of ['samenstelling', 'wassen']) if (!s[k]) open.push(['src/data/stoffen.json', `${s.naam}: ${k} ontbreekt`]);
 const loop = (pad, x) => {
   if (typeof x === 'string') for (const m of x.match(haken) ?? []) open.push([pad, m]);
   else if (x && typeof x === 'object') {
-    if (x.bevestigd === false) open.push([pad, `stof "${x.naam}" nog niet bevestigd`]);
     Object.values(x).forEach((y) => loop(pad, y));
   }
 };

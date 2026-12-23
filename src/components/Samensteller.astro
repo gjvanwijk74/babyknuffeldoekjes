@@ -4,8 +4,8 @@
 import { Image, getImage } from 'astro:assets';
 import { stof } from '../data/beelden';
 import data from '../data/stoffen.json';
-const metBeeld = (lijst: { id: string; naam: string; info: string; bevestigd: boolean }[]) =>
-  Promise.all(lijst.filter((s) => s.bevestigd).map(async (s) => ({ ...s, groot: (await getImage({ src: stof[`${s.id}-groot`] ?? stof[s.id], width: 760, format: 'webp' })).src })));
+const metBeeld = (lijst: { id: string; naam: string; info: string; kiesbaar: boolean }[]) =>
+  Promise.all(lijst.filter((s) => s.kiesbaar).map(async (s) => ({ ...s, groot: (await getImage({ src: stof[`${s.id}-groot`] ?? stof[s.id], width: 760, format: 'webp' })).src })));
 const buiten = await metBeeld(data.buiten);
 const binnen = await metBeeld(data.binnen);
 const b = buiten[0], i = binnen[0];
@@ -63,7 +63,7 @@ const vosOren = ['M176 152 170 14q2-12 14-6l106 92Z', 'M424 152 430 14q-2-12-14-
 .plak{position:sticky;top:20px}
 svg{display:block;width:100%;height:auto;overflow:visible}
 .neus{fill:#2B1710;stroke:rgba(255,255,255,.22);stroke-width:1.5}
-svg[data-buiten=bessen] .neus{fill:#EDB095}
+svg[data-buiten=oudroze] .neus,svg[data-buiten=dennengroen] .neus{fill:#EDB095}
 svg[data-kop=beer] .kop-vos,svg[data-kop=vos] .kop-beer{display:none}
 .keuze{margin-top:14px;text-align:center;font-size:18px}
 .opties{display:grid;gap:30px}

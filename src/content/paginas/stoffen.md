@@ -7,11 +7,15 @@ omschrijving: Van welke stoffen zijn de knuffeldoekjes gemaakt? Lees meer over d
 
 Badstof herken je aan de kleine lusjes in het weefsel. Die maken de stof zacht en zorgen dat hij vocht goed opneemt.
 
-De bessenkleurige badstof is een mengsel van viscose, katoen en polyester. De viscose is gemaakt van bamboepulp. Daarom heet zo'n stof in de winkel bamboe badstof, al is het geen onbewerkte bamboevezel.
+Alle kleuren waaruit je kiest zijn een mengsel van viscose, katoen en polyester. De viscose is gemaakt van bamboepulp. Daarom heet zo'n stof in de winkel bamboe badstof, al is het geen onbewerkte bamboevezel.
 
 ## Een print voor de binnenkant
 
-De binnenkant is een gladde stof met een print. Zo heeft een doekje twee kanten die anders aanvoelen. Prints worden soms in een beperkte oplage gemaakt. Is een print op, dan hoor je dat en kies je een andere.
+De binnenkant is katoen met een print. De meeste prints zijn van double gauze: twee dunne laagjes katoen die op elkaar vastzitten. In Nederland heet dat ook wel hydrofiele stof. Zo heeft een doekje twee kanten die anders aanvoelen.
+
+De vosjes op geel en op wit zijn een beperkte oplage: op is op. De andere prints kan ik meestal opnieuw bestellen. Is een print op, dan hoor je dat en kies je een andere.
+
+Kleuren kunnen in het echt iets anders zijn dan op je scherm.
 
 ## Wat een keurmerk zegt
 

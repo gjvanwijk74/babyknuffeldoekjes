@@ -3,11 +3,11 @@
 import { Image } from 'astro:assets';
 import { stof } from '../data/beelden';
 import data from '../data/stoffen.json';
-// Stoffen met "bevestigd": false staan klaar, maar zijn niet te kiezen.
-const stoffen = { buiten: data.buiten.filter((s) => s.bevestigd), binnen: data.binnen.filter((s) => s.bevestigd) };
+// Stoffen met "kiesbaar": false zijn niet op voorraad: ze horen alleen nog bij een getoond doekje.
+const stoffen = { buiten: data.buiten.filter((s) => s.kiesbaar), binnen: data.binnen.filter((s) => s.kiesbaar) };
 interface Props { kop?: boolean }
 const { kop = true } = Astro.props;
-const start = { b: 'bessen', i: 'vossen' };
+const start = { b: 'oudroze', i: 'vossen' };
 const groepen = [
   { soort: 'b', titel: 'Buitenkant', lijst: stoffen.buiten },
   { soort: 'i', titel: 'Binnenkant', lijst: stoffen.binnen },
@@ -44,7 +44,7 @@ button[aria-pressed=true] img{border-color:#1E1C1B}
 </style>
 <script>
   for (const kies of document.querySelectorAll<HTMLElement>('.kies')) {
-    const keuze: Record<string, string> = { b: 'bessen', i: 'vossen' };
+    const keuze: Record<string, string> = { b: 'oudroze', i: 'vossen' };
     kies.addEventListener('click', (e) => {
       const knop = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-stof]');
       if (!knop) return;

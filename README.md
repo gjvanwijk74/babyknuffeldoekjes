@@ -30,7 +30,7 @@ npm run deploy       # bouwen en naar Cloudflare
 
 Alle doekjes zijn op aanvraag. Elk doekje heeft een eigen formulier; er is geen winkelmandje en geen online betaling. Een versie met winkelmandje staat in de eerste commit (658fac8).
 
-Materialen staan per stof in `src/data/stoffen.json`. Vul alleen in wat op papier staat. Ontbreekt de samenstelling of het wasadvies, dan nodigt de site uit om ernaar te vragen. Een stof met `"bevestigd": false` is niet te kiezen.
+Materialen staan per stof in `src/data/stoffen.json`. Vul alleen in wat op papier staat. Ontbreekt de samenstelling of het wasadvies, dan nodigt de site uit om ernaar te vragen. Een stof met `"kiesbaar": false` is niet op voorraad en niet te kiezen, maar blijft staan bij het doekje op de foto.
 
 ## Samensteller
 
