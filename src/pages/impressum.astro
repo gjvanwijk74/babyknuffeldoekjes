@@ -1,0 +1,20 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Kruimel from '../components/Kruimel.astro';
+import site from '../data/site.json';
+// Het e-mailadres staat bewust met (at) op de site, tegen spam.
+const email = site.email.replace('@', '(at)');
+const rijen = [
+  ['Website', 'Baby Knuffeldoekjes'],
+  ['Bedrijf', site.maakster],
+  ['Adres', site.adres],
+  ['KVK-nummer', site.kvk],
+  ['Btw-nummer', site.btw],
+  ['E-mail', email],
+].filter(([, w]) => w);
+---
+<Basis titel="Impressum" omschrijving="Bedrijfsgegevens van Baby Knuffeldoekjes: naam, KVK-nummer en contact.">
+<Kruimel pad={[{ naam: 'Impressum', url: '/impressum/' }]} />
+<header class="kop"><h1>Impressum</h1></header>
+<div class="tekst"><p>{rijen.map(([k, w], i) => <>{i > 0 && <br>}<b>{k}:</b> {w}</>)}</p><p>Vervang (at) door @ als je een mail stuurt. Liever een formulier? Dat staat op de pagina <a href="/contact/">Contact</a>.</p></div>
+</Basis>

@@ -3,7 +3,7 @@ import Basis from '../layouts/Basis.astro';
 import Kruimel from '../components/Kruimel.astro';
 import Formulier from '../components/Formulier.astro';
 import site from '../data/site.json';
-const gegevens = [site.bedrijfsnaam || `Baby Knuffeldoekjes, ${site.maakster}`, site.adres, site.email, site.kvk && `KVK ${site.kvk}`, site.btw && `btw ${site.btw}`].filter(Boolean);
+const gegevens = [site.bedrijfsnaam || `Baby Knuffeldoekjes, ${site.maakster}`, site.adres, site.email.replace('@', '(at)'), site.kvk && `KVK ${site.kvk}`, site.btw && `btw ${site.btw}`].filter(Boolean);
 ---
 <Basis titel="Contact" omschrijving="Stel je vraag aan Baby Knuffeldoekjes via het contactformulier.">
 <Kruimel pad={[{ naam: 'Contact', url: '/contact/' }]} />
