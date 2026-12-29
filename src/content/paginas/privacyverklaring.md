@@ -3,7 +3,7 @@ titel: Privacyverklaring
 omschrijving: Welke gegevens Baby Knuffeldoekjes via de website ontvangt, waarvoor die worden gebruikt en welke rechten je hebt.
 ---
 
-Baby Knuffeldoekjes (Dagmar Creations, D. Keizer) is verantwoordelijk voor de gegevens die je via deze website stuurt. Vragen stel je via het [contactformulier](/contact/).
+Baby Knuffeldoekjes (Dagmar Creations) is verantwoordelijk voor de gegevens die je via deze website stuurt. Vragen stel je via het [contactformulier](/contact/).
 
 ## Welke gegevens
 

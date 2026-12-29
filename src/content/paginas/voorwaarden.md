@@ -3,7 +3,7 @@ titel: Voorwaarden
 omschrijving: De afspraken bij Baby Knuffeldoekjes over aanvragen, prijs, levertijd, retourneren en klachten.
 ---
 
-Deze afspraken gelden voor doekjes die je aanvraagt bij Baby Knuffeldoekjes, gemaakt door D. Keizer, Dagmar Creations. Contact gaat via het [contactformulier](/contact/).
+Deze afspraken gelden voor doekjes die je aanvraagt bij Baby Knuffeldoekjes, gemaakt door Dagmar Creations. Contact gaat via het [contactformulier](/contact/).
 
 ## Aanvraag en voorstel
 
