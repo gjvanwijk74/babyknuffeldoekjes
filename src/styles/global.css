@@ -11,7 +11,7 @@ img{display:block}
 .wit{background:#fff;color:#1E1C1B}
 .wit:hover{background:#1E1C1B;color:#fff}
 .midden{text-align:center}
-.merk{display:inline-block;text-align:center;text-decoration:none;color:#5A2338;font-family:'Young Serif',serif;line-height:.92}
+.merk{display:inline-block;text-align:center;text-decoration:none;color:#6F816B;font-family:'Young Serif',serif;line-height:.92}
 .merk svg{display:block;margin:0 auto 6px}
 .merk span{display:block}
 .merk span+span{font-size:30px}
@@ -20,7 +20,7 @@ img{display:block}
 .menu{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 34px;padding:16px 0 6px;letter-spacing:.05em}
 .menu a{padding:9px 0;text-decoration:none}
 .menu a:hover{text-decoration:underline;text-underline-offset:5px}
-.menu .op{background:var(--bes);color:#fff;font-weight:700;padding:9px 14px}
+.menu .op{background:var(--salie);color:#fff;font-weight:700;padding:9px 14px}
 .held{position:relative}
 .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .rail>div{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);min-height:600px}
@@ -74,6 +74,7 @@ img{display:block}
 .vragen p{padding-top:8px}
 .plus{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 56px;padding:24px;background:var(--taupe);font-size:17px}
 .voet{background:var(--blush);padding:52px 24px 60px}
+.voet .merk{color:#5B6C58}
 .voet>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;max-width:1160px;margin:0 auto}
 .voet h3{margin:0 0 12px;font-weight:400;font-size:19px}
 .voet ul{list-style:none}
