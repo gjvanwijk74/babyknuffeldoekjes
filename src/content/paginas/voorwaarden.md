@@ -3,7 +3,7 @@ titel: Voorwaarden
 omschrijving: De afspraken bij Baby Knuffeldoekjes over aanvragen, prijs, levertijd, retourneren en klachten.
 ---
 
-Deze afspraken gelden voor doekjes die je aanvraagt bij Baby Knuffeldoekjes, gemaakt door D. Naafs. Contact gaat via het [contactformulier](/contact/).
+Deze afspraken gelden voor doekjes die je aanvraagt bij Baby Knuffeldoekjes, gemaakt door D. Keizer, Dagmar Creations. Contact gaat via het [contactformulier](/contact/).
 
 ## Aanvraag en voorstel
 
@@ -11,11 +11,11 @@ Een aanvraag is gratis en vrijblijvend. Je krijgt per mail een voorstel met de p
 
 ## Prijs en betalen
 
-De prijs in het voorstel is de prijs die je betaalt, plus de genoemde verzendkosten. In het voorstel staat ook hoe en wanneer je betaalt.
+De prijs in het voorstel is de prijs die je betaalt, plus € 6,30 verzendkosten binnen Nederland. Alle prijzen zijn inclusief btw. In het voorstel staat ook hoe en wanneer je betaalt.
 
 ## Levering
 
-De levertijd is meestal 1 tot 2 weken na je akkoord. Wordt het later, dan hoor je dat zo snel mogelijk. Ik bezorg op dit moment alleen in Nederland.
+De levertijd is meestal 1 tot 2 weken na je akkoord, en 2 tot 3 weken met een geborduurde naam. Wordt het later, dan hoor je dat zo snel mogelijk. Ik bezorg op dit moment alleen in Nederland.
 
 ## Handwerk
 

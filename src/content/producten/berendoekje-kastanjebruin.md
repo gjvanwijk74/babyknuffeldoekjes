@@ -2,7 +2,7 @@
 naam: Berendoekje, kastanjebruin
 soort: berendoekjes
 kort: Met dierenprint aan de binnenkant
-omschrijving: Handgemaakt berendoekje van kastanjebruine badstof met een dierenprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
+omschrijving: Handgemaakt berendoekje van kastanjebruine badstof met een dierenprint aan de binnenkant. Op aanvraag gemaakt in Utrecht.
 volgorde: 3
 # prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs op aanvraag".
 prijs: null

@@ -1,6 +1,6 @@
 {
-  "titel": "Baby Knuffeldoekjes: handgemaakt in Flevoland",
-  "omschrijving": "Handgemaakte knuffeldoekjes met een berenkop of vossenkop, in kleine aantallen genaaid in Flevoland. Kies een doekje of stel er zelf een samen.",
+  "titel": "Baby Knuffeldoekjes: handgemaakt in Utrecht",
+  "omschrijving": "Handgemaakte knuffeldoekjes met een berenkop of vossenkop, in kleine aantallen genaaid in Utrecht. Kies een doekje of stel er zelf een samen.",
   "strook": {
     "tekst": "Elk doekje wordt op aanvraag gemaakt.",
     "link": "Stel je doekje samen"
@@ -37,7 +37,7 @@
       "link": "/knuffeldoekje-op-maat/"
     }
   ],
-  "h1": "Babyknuffeldoekjes, met de hand gemaakt in Flevoland",
+  "h1": "Babyknuffeldoekjes, met de hand gemaakt in Utrecht",
   "intro": "Zachte doekjes van babyvriendelijke stoffen, in kleine aantallen genaaid.",
   "collectie": "Berendoekjes en vossendoekjes",
   "opMaat": {
@@ -47,7 +47,7 @@
   },
   "maakster": {
     "kop": "Het begon met oma's naaimachine",
-    "tekst": "Mijn oma gaf me haar Pfaff, ik ging op naailes en maakte een babydoekje voor vrienden die een kindje kregen. Nu maak ik ze thuis in Flevoland, stuk voor stuk."
+    "tekst": "Mijn oma gaf me haar Pfaff, ik ging op naailes en maakte een babydoekje voor vrienden die een kindje kregen. Nu maak ik ze thuis in Utrecht, stuk voor stuk."
   },
   "tips": "Goed om te weten",
   "vragenKop": "Veelgestelde vragen",
@@ -58,11 +58,11 @@
     },
     {
       "vraag": "Hoe lang duurt het?",
-      "antwoord": "Reken op 1 tot 2 weken nadat je akkoord hebt gegeven. Heb je het op een vaste datum nodig? Zet die in je aanvraag."
+      "antwoord": "Reken op 1 tot 2 weken na je akkoord, en op 2 tot 3 weken met een geborduurde naam. Heb je het op een vaste datum nodig? Zet die in je aanvraag."
     },
     {
-      "vraag": "Wat kost een doekje op maat?",
-      "antwoord": "Een doekje op maat kost vanaf € 15, exclusief verzendkosten. De precieze prijs staat in je voorstel."
+      "vraag": "Wat kost een doekje?",
+      "antwoord": "Een doekje kost € 49, inclusief btw. Een geborduurde naam kost € 5 extra en verzenden binnen Nederland € 6,30."
     },
     {
       "vraag": "Zit ik vast aan mijn aanvraag?",
@@ -78,11 +78,11 @@
     },
     {
       "vraag": "Kan er een naam op het doekje?",
-      "antwoord": "Zet de naam bij je wensen, dan hoor je in het voorstel wat er mogelijk is."
+      "antwoord": "Ja. De naam wordt op de stof aan de binnenkant geborduurd, voor € 5 extra. Zet de naam bij je wensen, precies zoals hij erop moet komen."
     }
   ],
   "pluspunten": [
-    "Met de hand gemaakt in Flevoland",
+    "Met de hand gemaakt in Utrecht",
     "Kleine aantallen",
     "Op aanvraag gemaakt"
   ]

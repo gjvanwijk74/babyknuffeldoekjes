@@ -2,10 +2,10 @@
 naam: Berendoekje, bessen
 soort: berendoekjes
 kort: Met strandprint aan de binnenkant
-omschrijving: Handgemaakt berendoekje van zachte bamboe badstof in bessenkleur, met een strandprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
+omschrijving: Handgemaakt berendoekje van zachte bamboe badstof in bessenkleur, met een strandprint aan de binnenkant. Op aanvraag gemaakt in Utrecht.
 volgorde: 2
 # prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs op aanvraag".
-prijs: null
+prijs: 49
 # afmeting invullen zodra bekend, bijvoorbeeld: "30 x 30 cm"
 afmeting: ""
 buiten: bessen

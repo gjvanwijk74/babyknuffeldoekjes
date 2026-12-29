@@ -1,9 +1,9 @@
 ---
 titel: Over mij
-omschrijving: "Hoi, ik ben Dagmar. Lees hoe oma's Pfaff-naaimachine het begin werd van Baby Knuffeldoekjes, met de hand gemaakt in Flevoland."
+omschrijving: "Hoi, ik ben Dagmar. Lees hoe oma's Pfaff-naaimachine het begin werd van Baby Knuffeldoekjes, met de hand gemaakt in Utrecht."
 ---
 
-Hoi, ik ben Dagmar. Vanuit mijn thuisatelier hier in Flevoland maak ik met veel liefde en aandacht de doekjes van Baby Knuffeldoekjes.
+Hoi, ik ben Dagmar. Vanuit mijn thuisatelier hier in Utrecht maak ik met veel liefde en aandacht de doekjes van Baby Knuffeldoekjes.
 
 ## Oma’s naaimachine
 

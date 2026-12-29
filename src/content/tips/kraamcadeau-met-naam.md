@@ -12,7 +12,7 @@ Neem de naam letter voor letter over van het geboortekaartje. Let op hoofdletter
 
 ## Vraag op tijd aan
 
-Een handgemaakt cadeau ligt niet klaar. Voor een knuffeldoekje op maat reken je op 1 tot 2 weken na je akkoord. Ga je op een vaste dag op kraambezoek? Zet die datum in je aanvraag.
+Een handgemaakt cadeau ligt niet klaar. Voor een knuffeldoekje met een geborduurde naam reken je op 2 tot 3 weken na je akkoord. Ga je op een vaste dag op kraambezoek? Zet die datum in je aanvraag.
 
 ## Kies een kleur die past
 
@@ -22,4 +22,4 @@ Kijk naar het geboortekaartje of vraag naar de kleuren van de babykamer. Twijfel
 
 Dan kun je een doekje zonder naam geven. Ook zo is het persoonlijk, want jij kiest de kop, de kleur en de print.
 
-[Stel een doekje samen](/knuffeldoekje-op-maat/) en zet de naam bij je wensen. Dan hoor je in het voorstel wat er mogelijk is.
+[Stel een doekje samen](/knuffeldoekje-op-maat/) en zet de naam bij je wensen. Een geborduurde naam kost € 5 extra.

@@ -10,7 +10,7 @@ const { Content } = await render(p);
 ---
 <Basis titel={p.data.titel} omschrijving={p.data.omschrijving}>
 <Kruimel pad={[{ naam: 'Op maat', url: '/knuffeldoekje-op-maat/' }]} />
-<header class="kop"><h1>Stel je knuffeldoekje samen</h1><Content /><p>Vanaf € {site.vanafPrijs}, exclusief verzendkosten.</p></header>
+<header class="kop"><h1>Stel je knuffeldoekje samen</h1><Content /><p>€ {site.prijs} inclusief btw. Een geborduurde naam kost € {site.prijsNaam} extra, verzenden € 6,30.</p></header>
 <Formulier breed soort="op-maat" knop="Vraag een voorstel aan" bedankt="Bedankt, je aanvraag is verstuurd. Je krijgt per mail een voorstel.">
 <Samensteller />
 <h2 style="margin-top:28px">Vraag je doekje aan</h2>

@@ -1,6 +1,6 @@
 ---
 titel: Vossendoekjes
-omschrijving: Handgemaakte vossendoekjes van roestbruine badstof, met een vossenprint aan de binnenkant. Op aanvraag gemaakt in Flevoland.
+omschrijving: Handgemaakte vossendoekjes van roestbruine badstof, met een vossenprint aan de binnenkant. Op aanvraag gemaakt in Utrecht.
 ---
 
 Een vossendoekje is een kraamcadeau voor een pasgeboren baby. Het heeft een gevulde vossenkop met rechtopstaande oren en een lichte snuit. Het doekje is van badstof, met een zachte stof met print aan de binnenkant. De ogen en de neus zijn geborduurd.

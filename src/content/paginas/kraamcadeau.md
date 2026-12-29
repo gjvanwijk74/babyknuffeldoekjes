@@ -1,6 +1,6 @@
 ---
 titel: Kraamcadeau
-omschrijving: Een handgemaakt knuffeldoekje als kraamcadeau, ingepakt en met een kaartje rechtstreeks naar de ouders. Gemaakt in Flevoland.
+omschrijving: Een handgemaakt knuffeldoekje als kraamcadeau, ingepakt en met een kaartje rechtstreeks naar de ouders. Gemaakt in Utrecht.
 ---
 
 Een knuffeldoekje is een persoonlijk kraamcadeau voor een pasgeboren baby: met de hand gemaakt en zacht om vast te houden.
@@ -19,4 +19,4 @@ Het pakje kan naar jou of meteen naar de ouders. Ik verstuur op dit moment allee
 
 ## Op tijd aanvragen
 
-Reken op 1 tot 2 weken nadat je akkoord hebt gegeven. Zet in je aanvraag wanneer je het cadeau nodig hebt.
+Reken op 1 tot 2 weken na je akkoord, en op 2 tot 3 weken met een geborduurde naam. Zet in je aanvraag wanneer je het cadeau nodig hebt.
