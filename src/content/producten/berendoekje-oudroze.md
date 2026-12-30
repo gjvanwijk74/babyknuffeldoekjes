@@ -6,8 +6,7 @@ omschrijving: Handgemaakt berendoekje van zachte bamboe badstof in oudroze, met 
 volgorde: 2
 # prijs in euro's inclusief btw, bijvoorbeeld 24.95. Zonder prijs toont de site "Prijs op aanvraag".
 prijs: 49
-# afmeting invullen zodra bekend, bijvoorbeeld: "30 x 30 cm"
-afmeting: ""
+afmeting: "35 x 35 cm"
 buiten: oudroze
 binnenAnders:
   stof: Print naar keuze

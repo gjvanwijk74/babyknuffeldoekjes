@@ -69,6 +69,10 @@
       "antwoord": "Een doekje kost € 49, inclusief btw. Verzenden binnen Nederland kost € 6,30."
     },
     {
+      "vraag": "Hoe groot is een doekje?",
+      "antwoord": "Een doekje is 35 x 35 cm."
+    },
+    {
       "vraag": "Zit ik vast aan mijn aanvraag?",
       "antwoord": "Nee. Een aanvraag is vrijblijvend. Pas als jij akkoord geeft op het voorstel, wordt het doekje genaaid."
     },
