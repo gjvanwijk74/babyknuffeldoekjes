@@ -9,10 +9,9 @@ const metBeeld = (lijst: { id: string; naam: string; info: string; kiesbaar: boo
 const buiten = await metBeeld(data.buiten);
 const binnen = await metBeeld(data.binnen);
 const b = buiten[0], i = binnen[0];
-const anders = 'Iets anders';
 const groepen = [
-  { veld: 'buiten', titel: 'Kies de buitenkant', lijst: buiten, anders: 'Schrijf bij je wensen welke kleur je zoekt.' },
-  { veld: 'binnen', titel: 'Kies de binnenkant', lijst: binnen, anders: 'Schrijf bij je wensen welke print of kleur je zoekt.' },
+  { veld: 'buiten', titel: 'Kies de buitenkant', lijst: buiten },
+  { veld: 'binnen', titel: 'Kies de binnenkant', lijst: binnen },
 ];
 const beer = 'M168 142C168 72 230 46 300 46s132 26 132 96c0 64-60 98-132 98s-132-34-132-98Z';
 const vos = 'M158 166C184 90 240 56 300 56s116 34 142 110c-40 50-90 76-142 76s-102-26-142-76Z';
@@ -53,8 +52,7 @@ const vosOren = ['M176 152 170 14q2-12 14-6l106 92Z', 'M424 152 430 14q-2-12-14-
 <div class="opties">
 <fieldset><legend>Kies een beer of een vos</legend><div class="koppen">{[['beer', 'Beer'], ['vos', 'Vos']].map(([id, naam], n) => <label><input type="radio" name="kop" value={naam} data-id={id} checked={n === 0}><span>{naam}</span></label>)}</div></fieldset>
 {groepen.map((g) => <fieldset><legend>{g.titel}</legend>
-<div class="stalen2">{g.lijst.map((s, n) => <label><input type="radio" name={g.veld} value={s.naam} data-id={s.id} data-groot={s.groot} data-info={s.info} checked={n === 0}><Image src={stof[s.id]} alt="" width={176} height={176} /><span>{s.naam}</span></label>)}
-<label><input type="radio" name={g.veld} value={anders} data-id="anders" data-info={g.anders}><i aria-hidden="true">?</i><span>{anders}</span></label></div>
+<div class="stalen2">{g.lijst.map((s, n) => <label><input type="radio" name={g.veld} value={s.naam} data-id={s.id} data-groot={s.groot} data-info={s.info} checked={n === 0}><Image src={stof[s.id]} alt="" width={176} height={176} /><span>{s.naam}</span></label>)}</div>
 <p class="uitleg" data-uitleg={g.veld}>{g.lijst[0].info}</p></fieldset>)}
 </div></div>
 <style>
@@ -74,9 +72,8 @@ svg[data-kop=beer] .kop-vos,svg[data-kop=vos] .kop-beer{display:none}
 .opties input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
 .koppen span{display:block;min-width:120px;padding:12px 20px;background:#fff;border:2px solid transparent}
 .stalen2 label{width:96px;font-size:15px;line-height:1.3}
-.stalen2 img,.stalen2 i{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 6px;padding:3px;border:2px solid transparent;object-fit:cover}
-.stalen2 i{background:#fff;font:300 34px/1 Lato,sans-serif}
-.opties input:checked+span,.opties input:checked+img,.opties input:checked+i{border-color:#1E1C1B}
+.stalen2 img{display:grid;place-items:center;width:88px;height:88px;margin:0 auto 6px;padding:3px;border:2px solid transparent;object-fit:cover}
+.opties input:checked+span,.opties input:checked+img{border-color:#1E1C1B}
 .opties input:checked~span{font-weight:700}
 .opties input:focus-visible+*{outline:3px solid var(--bes);outline-offset:3px}
 .uitleg{margin-top:12px;min-height:3.1em}

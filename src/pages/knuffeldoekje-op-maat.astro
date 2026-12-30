@@ -10,11 +10,11 @@ const { Content } = await render(p);
 ---
 <Basis titel={p.data.titel} omschrijving={p.data.omschrijving}>
 <Kruimel pad={[{ naam: 'Op maat', url: '/knuffeldoekje-op-maat/' }]} />
-<header class="kop"><h1>Stel je knuffeldoekje samen</h1><Content /><p>€ {site.prijs} inclusief btw. Een geborduurde naam kost € {site.prijsNaam} extra, verzenden € 6,30.</p></header>
+<header class="kop"><h1>Stel je knuffeldoekje samen</h1><Content /><p>€ {site.prijs} inclusief btw. Verzenden kost € 6,30. Een geborduurde naam kan naar verwachting vanaf mei of juni 2027.</p></header>
 <Formulier breed soort="op-maat" knop="Vraag een voorstel aan" bedankt="Bedankt, je aanvraag is verstuurd. Je krijgt per mail een voorstel.">
 <Samensteller />
 <h2 style="margin-top:28px">Vraag je doekje aan</h2>
-<div><label for="m-bericht">Je wensen, zoals een naam of een andere kleur (niet verplicht)</label><textarea id="m-bericht" name="bericht" maxlength="3000"></textarea></div>
+<div><label for="m-bericht">Je wensen, zoals een tekst voor het kaartje (niet verplicht)</label><textarea id="m-bericht" name="bericht" maxlength="3000"></textarea></div>
 <div><label for="m-aantal">Aantal</label><input id="m-aantal" name="aantal" type="number" min="1" max="50" value="1" required></div>
 <div><label for="m-datum">Wanneer heb je het nodig? (niet verplicht)</label><input id="m-datum" name="wanneer" maxlength="80"></div>
 <div><label for="m-naam">Je naam</label><input id="m-naam" name="naam" autocomplete="name" required maxlength="120"></div>

@@ -15,7 +15,7 @@ De prijs in het voorstel is de prijs die je betaalt, plus € 6,30 verzendkosten
 
 ## Levering
 
-De levertijd is meestal 1 tot 2 weken na je akkoord, en 2 tot 3 weken met een geborduurde naam. Wordt het later, dan hoor je dat zo snel mogelijk. Ik bezorg op dit moment alleen in Nederland.
+De levertijd is meestal 1 tot 2 weken na je akkoord. Spoed kan in overleg en kost € 15 extra. Wordt het later, dan hoor je dat zo snel mogelijk. Ik bezorg op dit moment alleen in Nederland.
 
 ## Handwerk
 

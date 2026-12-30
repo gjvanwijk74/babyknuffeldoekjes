@@ -7,7 +7,7 @@ const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 const regel = (v, n) => clip(v, n).replace(/\s+/g, ' ');
 
 const SOORTEN = {
-  doekje: { titel: 'Aanvraag doekje', velden: [['Doekje', 'doekje', true], ['Aantal', 'aantal'], ['Nodig op', 'wanneer']] },
+  doekje: { titel: 'Aanvraag doekje', velden: [['Doekje', 'doekje', true], ['Binnenkant', 'binnen'], ['Aantal', 'aantal'], ['Nodig op', 'wanneer']] },
   'op-maat': { titel: 'Aanvraag op maat', velden: [['Kop', 'kop'], ['Buitenkant', 'buiten'], ['Binnenkant', 'binnen'], ['Aantal', 'aantal'], ['Nodig op', 'wanneer']] },
   contact: { titel: 'Bericht', velden: [], bericht: true },
 };
@@ -55,6 +55,12 @@ async function formulier(request, env) {
   try { await env.EMAIL.send(msg); return klaar(true); } catch (e) { console.error('mail mislukt', e?.message); return klaar(false, 502, 'mail'); }
 }
 
+// Doekjes die niet meer bestaan of een andere naam kregen.
+const VERHUISD = {
+  '/doekjes/berendoekje-bessen': '/doekjes/berendoekje-oudroze/',
+  '/doekjes/berendoekje-kastanjebruin': '/berendoekjes/',
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -70,6 +76,8 @@ export default {
     if (url.pathname.replace(/\/$/, '') === '/api/formulier') {
       return request.method === 'POST' ? formulier(request, env) : new Response(null, { status: 405, headers: { allow: 'POST' } });
     }
+    const nieuw = VERHUISD[url.pathname.replace(/\/$/, '')];
+    if (nieuw) return Response.redirect(new URL(nieuw, url).href, 301);
     const res = await env.ASSETS.fetch(request);
     const uit = new Response(res.body, res);
     uit.headers.set('X-Content-Type-Options', 'nosniff');

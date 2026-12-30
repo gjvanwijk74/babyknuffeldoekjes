@@ -12,17 +12,17 @@
       "positie": "50% 30%",
       "kleur": "#EDE2DC",
       "kop": "Het vossendoekje",
-      "tekst": "Een zachte kop om vast te houden, met vosjes aan de binnenkant.",
+      "tekst": "Een zachte kop om vast te houden, met een print naar keuze aan de binnenkant.",
       "knop": "Bekijk de vos",
       "link": "/vossendoekjes/"
     },
     {
       "beeld": "foto-beer",
-      "alt": "Bessenkleurig berendoekje, uitgevouwen op tafel",
-      "positie": "50% 6%",
+      "alt": "Oudroze berendoekje, uitgevouwen op tafel",
+      "positie": "50% 30%",
       "kleur": "#E3C5C1",
       "kop": "Het berendoekje",
-      "tekst": "In bessen of kastanjebruin, met een vrolijke print aan de binnenkant.",
+      "tekst": "In oudroze, met een print naar keuze aan de binnenkant.",
       "knop": "Bekijk de beer",
       "link": "/berendoekjes/"
     },
@@ -58,11 +58,15 @@
     },
     {
       "vraag": "Hoe lang duurt het?",
-      "antwoord": "Reken op 1 tot 2 weken na je akkoord, en op 2 tot 3 weken met een geborduurde naam. Heb je het op een vaste datum nodig? Zet die in je aanvraag."
+      "antwoord": "Reken op 1 tot 2 weken na je akkoord. Heb je het op een vaste datum nodig? Zet die in je aanvraag."
+    },
+    {
+      "vraag": "Kan het met spoed?",
+      "antwoord": "Dat kan in overleg en kost € 15 extra. Zet in je aanvraag wanneer je het doekje nodig hebt."
     },
     {
       "vraag": "Wat kost een doekje?",
-      "antwoord": "Een doekje kost € 49, inclusief btw. Een geborduurde naam kost € 5 extra en verzenden binnen Nederland € 6,30."
+      "antwoord": "Een doekje kost € 49, inclusief btw. Verzenden binnen Nederland kost € 6,30."
     },
     {
       "vraag": "Zit ik vast aan mijn aanvraag?",
@@ -78,7 +82,7 @@
     },
     {
       "vraag": "Kan er een naam op het doekje?",
-      "antwoord": "Ja. De naam wordt op de stof aan de binnenkant geborduurd, voor € 5 extra. Zet de naam bij je wensen, precies zoals hij erop moet komen."
+      "antwoord": "Nu nog niet. Naar verwachting kan ik vanaf mei of juni 2027 namen borduren."
     }
   ],
   "pluspunten": [
