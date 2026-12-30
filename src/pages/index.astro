@@ -5,7 +5,6 @@ import Basis from '../layouts/Basis.astro';
 import Pijl from '../components/Pijl.astro';
 import ProductKaart from '../components/ProductKaart.astro';
 import Stoffenkiezer from '../components/Stoffenkiezer.astro';
-import Combinaties from '../components/Combinaties.astro';
 import home from '../data/home.json';
 import { foto, stof } from '../data/beelden';
 const producten = (await getCollection('producten')).sort((a, b) => a.data.volgorde - b.data.volgorde).slice(0, 6);
@@ -25,7 +24,6 @@ const tegels = [
 </section>
 <section class="midden" style="padding:72px 24px 0"><h1 style="font-size:30px">{home.h1}</h1><p style="margin-top:12px;font-size:18px">{home.intro}</p></section>
 <section class="lijn midden"><h2>{home.collectie}</h2><div class="raster">{producten.map((p) => <ProductKaart product={p} />)}</div><a class="knop" href="/doekjes/">Alle doekjes bekijken</a></section>
-<Combinaties />
 <section class="tegels" aria-label="Soorten doekjes">{tegels.map((t) => <a href={t.url}><Image src={foto[t.beeld]} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 34vw" style={`object-position:${t.positie}`} /><span>{t.naam}</span><span class="knop wit">{t.knop}</span></a>)}</section>
 <Stoffenkiezer />
 <section class="twee" id="opmaat"><div class="t"><h2>{home.opMaat.kop}</h2><p>{home.opMaat.tekst}</p><a class="knop" href="/knuffeldoekje-op-maat/">{home.opMaat.knop}</a></div><div class="f"><Image src={stof['vos-en-bloemen']} alt="Stof met vossen, konijnen en bloemen" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 50vw" /></div></section>
@@ -36,7 +34,7 @@ const tegels = [
 </Basis>
 <script>
   // Pijlen naast de grote foto's
-  for (const p of document.querySelectorAll<HTMLElement>('.held [data-rail]')) p.addEventListener('click', () => {
+  for (const p of document.querySelectorAll<HTMLElement>('[data-rail]')) p.addEventListener('click', () => {
     const rij = p.parentElement!.querySelector('.rail')!;
     const max = rij.scrollWidth - rij.clientWidth;
     let doel = rij.scrollLeft + Number(p.dataset.stap) * rij.clientWidth;
