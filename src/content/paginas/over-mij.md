@@ -35,7 +35,7 @@ En zo ontstond babyknuffeldoekjes.nl.
 
 ## Van eerste knip tot laatste steek
 
-Elk doekje begint bij het uitzoeken van de perfecte combinatie: een heerlijk zachte badstof voor de buitenkant, gecombineerd met een vrolijke print voor de binnenkant. Daarna knip ik alle onderdelen met de hand uit en borduur ik zorgvuldig het neusje en de oogjes. Stap voor stap komt het kopje tot leven, naai ik de lagen stevig op elkaar en controleer ik uiteindelijk elke naad tot in de puntjes. Geen massaproductie dus, maar echt handwerk waar je de zorg in terugziet.
+Elk doekje begint bij het uitzoeken van de perfecte combinatie: een heerlijk zachte badstof voor de buitenkant, gecombineerd met een vrolijke print voor de binnenkant. Daarna knip ik alle onderdelen met de hand uit en borduur ik zorgvuldig de oogjes en naai ik het neusje van badstof vast. Stap voor stap komt het kopje tot leven, naai ik de lagen stevig op elkaar en controleer ik uiteindelijk elke naad tot in de puntjes. Geen massaproductie dus, maar echt handwerk waar je de zorg in terugziet.
 
 ## Met oog voor de allerkleinsten
 

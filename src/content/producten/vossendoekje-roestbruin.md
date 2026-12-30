@@ -13,7 +13,7 @@ binnenAnders:
   gevoel: "Zacht en luchtig: double gauze, twee dunne laagjes katoen op elkaar. Je kiest de print in je aanvraag."
   samenstelling: 100% katoen
 kop: Gevulde vossenkop met rechtopstaande oren en een lichte snuit, van dezelfde soort badstof
-gezicht: Ogen en neus zijn geborduurd. Er zitten geen losse knopen of kralen op.
+gezicht: Geborduurde ogen en een neus van zwarte badstof. Er zitten geen losse knopen of kralen op.
 beelden:
   - bestand: ../../assets/doekjes/vos.webp
     alt: Roestbruin vossendoekje, ingevouwen

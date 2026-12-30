@@ -16,7 +16,7 @@ Een geweven katoen is gladder en dunner. Met badstof aan de ene kant en katoen a
 
 ## Let op de afwerking
 
-Geborduurde ogen en een geborduurde neus zitten vast in de stof. Knopen en kralen kunnen loslaten en horen niet op een doekje voor een baby.
+Geborduurde ogen en een vastgenaaid neusje van badstof zijn zacht en hebben geen harde onderdelen. Knopen en kralen kunnen loslaten en horen niet op een doekje voor een baby.
 
 ## Wat een keurmerk zegt
 
