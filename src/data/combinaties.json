@@ -1,0 +1,13 @@
+{
+  "kop": "Combinaties die ik mooi vind",
+  "intro": "Kies er een als begin, of pas hem aan naar je eigen smaak.",
+  "noot": "Dit zijn digitale voorbeelden, gemaakt met foto's van mijn doekjes en stoffen. Het echte doekje kan er iets anders uitzien.",
+  "lijst": [
+    { "beeld": "beer-oudroze-haas", "kop": "beer", "buiten": "oudroze", "binnen": "hazen" },
+    { "beeld": "vos-terracotta-egel", "kop": "vos", "buiten": "terracotta", "binnen": "vos-en-egel" },
+    { "beeld": "beer-oudgroen-konijntjes", "kop": "beer", "buiten": "oudgroen", "binnen": "konijntjes" },
+    { "beeld": "vos-maisgeel-bloemen", "kop": "vos", "buiten": "maisgeel", "binnen": "vos-en-bloemen" },
+    { "beeld": "beer-dennengroen-bloemen", "kop": "beer", "buiten": "dennengroen", "binnen": "vos-en-bloemen" },
+    { "beeld": "vos-terracotta-olifantjes", "kop": "vos", "buiten": "terracotta", "binnen": "olifantjes" }
+  ]
+}

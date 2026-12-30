@@ -1,0 +1,58 @@
+---
+// Rij met voorbeeldcombinaties voor de beren- of de vossenpagina. Elke kaart opent Op maat met die keuzes al ingevuld.
+// Een combinatie met een stof die niet meer te kiezen is, verdwijnt vanzelf.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Pijl from './Pijl.astro';
+import data from '../data/combinaties.json';
+import stoffen from '../data/stoffen.json';
+const beelden = import.meta.glob<{ default: ImageMetadata }>('../assets/combinaties/*.webp', { eager: true });
+interface Props { kop: 'beer' | 'vos' }
+const { kop } = Astro.props;
+const lijst = data.lijst.filter((c) => c.kop === kop).flatMap((c) => {
+  const buiten = stoffen.buiten.find((s) => s.id === c.buiten && s.kiesbaar);
+  const binnen = stoffen.binnen.find((s) => s.id === c.binnen && s.kiesbaar);
+  if (!buiten || !binnen) return [];
+  const dier = c.kop === 'beer' ? 'Beer' : 'Vos';
+  return [{
+    src: beelden[`../assets/combinaties/${c.beeld}.webp`].default,
+    url: `/knuffeldoekje-op-maat/?kop=${c.kop}&buiten=${c.buiten}&binnen=${c.binnen}`,
+    naam: `${dier}, ${buiten.naam.toLowerCase()}`,
+    print: `Print: ${binnen.naam.toLowerCase()}`,
+  }];
+});
+---
+{lijst.length > 0 && <section class="lijn midden combi" aria-labelledby="combi-kop">
+<h2 id="combi-kop">{data.kop}</h2><p class="intro">{data.intro}</p>
+<div class="baan"><div class="producten" tabindex="0" role="group" aria-label="Voorbeeldcombinaties">
+{lijst.map((c) => <a href={c.url}><Image src={c.src} alt="" widths={[360, 600, 900]} sizes="(max-width: 760px) 78vw, 500px" /><b>{c.naam}</b><span>{c.print}</span></a>)}
+</div><Pijl stap={-1} label="Vorige combinaties" /><Pijl stap={1} label="Volgende combinaties" /></div>
+<p class="noot">{data.noot}</p>
+</section>}
+<style>
+.combi{padding-top:24px}
+.intro{margin-top:12px;font-size:18px;padding:0 24px}
+.baan{position:relative;max-width:1240px;margin:0 auto;container-type:inline-size}
+.combi .producten{margin-bottom:28px}
+.combi .producten a{flex-basis:42%}
+.combi .producten img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#F7F4F2;margin-bottom:16px}
+.combi b,.combi span{display:block}
+.combi b{font-weight:400;font-size:18px}
+.combi a:hover b{text-decoration:underline;text-underline-offset:5px}
+.combi .baan :global(.pijl){top:calc(34px + 21cqw - 10px);box-shadow:0 1px 6px rgba(50,30,35,.18)}
+.noot{max-width:40em;margin:0 auto;padding:0 24px;font-size:15px}
+@media (max-width:760px){.combi .producten a{flex-basis:78%}}
+</style>
+<script>
+  for (const baan of document.querySelectorAll('.baan')) {
+    const rij = baan.querySelector('.producten')!;
+    for (const p of baan.querySelectorAll<HTMLElement>('[data-stap]')) p.addEventListener('click', () => {
+      const max = rij.scrollWidth - rij.clientWidth;
+      const kaart = rij.firstElementChild!.getBoundingClientRect().width + 20;
+      let doel = rij.scrollLeft + Number(p.dataset.stap) * kaart;
+      if (rij.scrollLeft >= max - 5 && doel > max) doel = 0;
+      else if (rij.scrollLeft <= 5 && doel < 0) doel = max;
+      rij.scrollTo({ left: doel, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+</script>
