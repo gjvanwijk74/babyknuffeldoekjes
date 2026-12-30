@@ -1,7 +1,7 @@
 ---
 titel: Hoe was je een knuffeldoekje?
 omschrijving: Op 30 graden, met een mild wasmiddel en zonder wasverzachter. Zo houd je een knuffeldoekje lang mooi.
-stof: bessen
+stof: oudroze
 ---
 
 Was een knuffeldoekje op 30 °C met een mild wasmiddel, laat het aan de lucht drogen en strijk het niet. Zo blijft de badstof zacht en de print mooi.

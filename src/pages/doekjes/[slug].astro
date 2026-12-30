@@ -29,10 +29,10 @@ const ld = d.prijs !== null && {
 <div class="beelden">{d.beelden.map((b, i) => <Image src={b.bestand} alt={b.alt} widths={[400, 700, 900]} sizes="(max-width: 760px) 92vw, 620px" loading={i ? 'lazy' : 'eager'} />)}</div>
 <div>
 <h1>{d.naam}</h1>
-<p class="prijs">{d.prijs !== null ? euro(d.prijs) : 'Prijs op aanvraag'}</p>{d.prijs !== null && <p style="margin:-14px 0 20px;font-size:16px">Inclusief btw. Een geborduurde naam kost € 5 extra, verzenden € 6,30.</p>}
+<p class="prijs">{d.prijs !== null ? euro(d.prijs) : 'Prijs op aanvraag'}</p>{d.prijs !== null && <p style="margin:-14px 0 20px;font-size:16px">Inclusief btw. Verzenden kost € 6,30.</p>}
 <div class="body"><Content />{d.afmeting && <p>Afmeting: {d.afmeting}</p>}</div>
 <a class="knop" href="#aanvragen">Vraag dit doekje aan</a>
-<p style="margin-top:14px">Vrijblijvend, 1 tot 2 weken levertijd, of 2 tot 3 weken met een geborduurde naam. <a href="#materialen">Lees eerst over de materialen</a>.</p>
+<p style="margin-top:14px">Vrijblijvend, 1 tot 2 weken levertijd. <a href="#materialen">Lees eerst over de materialen</a>.</p>
 </div></div>
 <section class="materialen" id="materialen">
 <h2>Materialen</h2>
@@ -42,12 +42,13 @@ const ld = d.prijs !== null && {
 </section>
 <section class="aanvraag" id="aanvragen">
 <h2>Vraag dit doekje aan</h2>
-<p>Je krijgt per mail een voorstel met de prijs en de verzendkosten. Reken op 1 tot 2 weken na je akkoord, en op 2 tot 3 weken met een geborduurde naam. Pas na je akkoord wordt het doekje genaaid.</p>
+<p>Je krijgt per mail een voorstel met de prijs en de verzendkosten. Reken op 1 tot 2 weken na je akkoord. Spoed kan in overleg en kost € 15 extra. Pas na je akkoord wordt het doekje genaaid.</p>
 <Formulier soort="doekje" knop="Verstuur je aanvraag" bedankt="Bedankt, je aanvraag is verstuurd. Je krijgt per mail een voorstel.">
 <input type="hidden" name="doekje" value={d.naam}>
+{d.binnenAnders && <div><label for="d-binnen">Print aan de binnenkant</label><select id="d-binnen" name="binnen" required><option value="">Kies een print</option>{stoffen.binnen.filter((s) => s.kiesbaar).map((s) => <option>{s.naam}</option>)}</select></div>}
 <div><label for="d-aantal">Aantal</label><input id="d-aantal" name="aantal" type="number" min="1" max="50" value="1" required></div>
 <div><label for="d-wanneer">Wanneer heb je het nodig? (niet verplicht)</label><input id="d-wanneer" name="wanneer" maxlength="80"></div>
-<div><label for="d-bericht">Je wensen, zoals een naam of een andere print (niet verplicht)</label><textarea id="d-bericht" name="bericht" maxlength="3000"></textarea></div>
+<div><label for="d-bericht">Je wensen, zoals een tekst voor het kaartje (niet verplicht)</label><textarea id="d-bericht" name="bericht" maxlength="3000"></textarea></div>
 <div><label for="d-naam">Je naam</label><input id="d-naam" name="naam" autocomplete="name" required maxlength="120"></div>
 <div><label for="d-email">Je e-mailadres</label><input id="d-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
 </Formulier>

@@ -1,7 +1,7 @@
 ---
 titel: Welke stof is geschikt voor een knuffeldoekje?
 omschrijving: "Zacht, wasbaar en stevig: waar je op let bij de stof van een knuffeldoekje, en wat een keurmerk wel en niet zegt."
-stof: vossen
+stof: konijntjes
 ---
 
 Een goede stof voor een knuffeldoekje is zacht, kan vaak in de was en laat niet snel los bij de naden. Badstof en katoen zijn daarvoor een logische combinatie.

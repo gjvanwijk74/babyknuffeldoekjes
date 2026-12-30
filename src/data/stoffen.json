@@ -99,17 +99,17 @@
     {
       "id": "vossen",
       "naam": "Vosjes op geel",
-      "info": "Bruine vosjes op lichtgeel, zacht katoen. Beperkte oplage: op is op.",
+      "info": "Bruine vosjes op lichtgeel, zacht katoen.",
       "stof": "Katoen met vossenprint",
       "gevoel": "Glad en zacht, met bruine vosjes op een lichtgele ondergrond.",
       "samenstelling": "100% katoen",
-      "kiesbaar": true
+      "kiesbaar": false
     },
     {
       "id": "vosjes-wit",
       "naam": "Vosjes op wit",
-      "kiesbaar": true,
-      "info": "Bruine vosjes en stippen op wit. Luchtige double gauze van 100% katoen. Beperkte oplage: op is op.",
+      "kiesbaar": false,
+      "info": "Bruine vosjes en stippen op wit. Luchtige double gauze van 100% katoen.",
       "stof": "Double gauze met vosjes op wit",
       "gevoel": "Zacht en luchtig: twee dunne laagjes katoen op elkaar, ook wel hydrofiele stof genoemd. Met bruine vosjes en stippen op wit.",
       "samenstelling": "100% katoen",
