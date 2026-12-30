@@ -21,7 +21,7 @@ We bewaren je bericht zolang dat nodig is om je aanvraag te behandelen. Leidt je
 
 ## Wie erbij kan
 
-De website en het versturen van de formulieren lopen via Cloudflare. De berichten komen binnen in een mailbox van Google (Gmail). Deze bedrijven kunnen gegevens buiten de Europese Unie verwerken.
+De website en het versturen van de formulieren lopen via Cloudflare. De berichten komen binnen in een mailbox van Google (Gmail). Stuur je een bericht of foto via WhatsApp, dan verwerkt Meta die gegevens. Deze bedrijven kunnen gegevens buiten de Europese Unie verwerken.
 
 ## Cookies
 
